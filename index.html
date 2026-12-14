@@ -1,0 +1,2903 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">MIZAN | منصة ميزان للمحاماة والاستشارات القانونية</title>
+  
+  <!-- Dynamic Google Fonts Loader -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="dynamic-google-font" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700&family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for crisp legal & UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060A14',
+              900: '#0B1120',
+              800: '#111827',
+              700: '#1E293B',
+            },
+            gold: {
+              300: '#F3D98B',
+              400: '#E2C063',
+              500: '#D4AF37',
+              600: '#B48A1E',
+              700: '#8E6B13',
+            },
+            alabaster: '#F8FAFC'
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Plus Jakarta Sans', 'sans-serif'],
+            serifEn: ['Playfair Display', 'serif'],
+          },
+          animation: {
+            'float-slow': 'float 6s ease-in-out infinite',
+            'float-delayed': 'float 6s ease-in-out 3s infinite',
+            'pulse-gold': 'pulseGold 3s infinite',
+            'spin-slow': 'spin 24s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-14px)' },
+            },
+            pulseGold: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(212, 175, 55, 0.35)' },
+              '50%': { boxShadow: '0 0 0 14px rgba(212, 175, 55, 0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth Theme & Typography Transitions */
+    * {
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    html[dir="ltr"] .font-heading {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B1120;
+    }
+    html:not(.dark) ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4AF37;
+      border-radius: 9999px;
+    }
+
+    /* Luxury Gold Gradient Text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F3D98B 0%, #D4AF37 50%, #B48A1E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Architectural Background Grid */
+    .legal-grid-bg {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(212, 175, 55, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+    }
+
+    /* Interactive Card Elevation & Glow */
+    .luxury-card {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.38s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.18);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-nav {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Animated Scales SVG Balance */
+    @keyframes scaleTilt {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    .scales-beam {
+      transform-origin: 200px 105px;
+      animation: scaleTilt 5s ease-in-out infinite;
+    }
+
+    /* Modal Backdrop Animation */
+    .modal-enter {
+      animation: modalFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+  </style>
+  <!-- Dynamic User Customizations (Empty by default so 100% original colors & fonts remain untouched) -->
+  <style id="custom-theme-overrides"></style>
+</head>
+<body class="bg-alabaster text-slate-900 dark:bg-navy-900 dark:text-slate-100 antialiased selection:bg-gold-500 selection:text-navy-950 overflow-x-hidden">
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-6 end-6 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- ==================== TOP NAVIGATION BAR (PUBLIC CLEAN HEADER) ==================== -->
+  <header id="main-header" class="fixed top-0 inset-x-0 z-50 glass-nav bg-white/85 dark:bg-navy-900/85 border-b border-slate-200/80 dark:border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo (Secret 5-click trigger for hidden admin portal) -->
+        <a href="#home" id="brand-logo-trigger" onclick="handleLogoClick(event)" class="flex items-center gap-3 group select-none cursor-pointer">
+          <div id="header-logo-box" class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 shadow-lg shadow-gold-500/25 group-hover:scale-105 transition-transform overflow-hidden">
+            <i class="fa-solid fa-scale-balanced text-xl"></i>
+          </div>
+          <div>
+            <span id="header-brand-name" class="block text-xl font-extrabold tracking-tight font-heading text-slate-900 dark:text-white">ميزان للمحاماة</span>
+            <span id="header-brand-sub" class="block text-[11px] font-medium tracking-widest uppercase text-gold-600 dark:text-gold-400">MIZAN LEGAL GROUP</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links (Public View) -->
+        <nav id="public-nav-links" class="hidden lg:flex items-center gap-7 text-sm font-semibold">
+          <a href="#home" class="nav-link hover:text-gold-500 transition-colors" data-i18n="navHome">الرئيسية</a>
+          <a href="#services" class="nav-link hover:text-gold-500 transition-colors" data-i18n="navServices">الخدمات القانونية</a>
+          <a href="#articles" class="nav-link hover:text-gold-500 transition-colors" data-i18n="navArticles">المقالات والأبحاث</a>
+          <a href="#courses" class="nav-link hover:text-gold-500 transition-colors" data-i18n="navCourses">الأكاديمية والكورسات</a>
+          <a href="#consultation" class="nav-link hover:text-gold-500 transition-colors" data-i18n="navConsult">احجز استشارة</a>
+        </nav>
+
+        <!-- Action Controls: Lang Toggle, Theme Toggle, Quick Book CTA -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          
+          <!-- Language Toggle (AR / EN) -->
+          <button id="lang-toggle" onclick="toggleLanguage()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-gold-500 dark:hover:border-gold-500 text-xs font-bold flex items-center gap-1.5 bg-slate-100/70 dark:bg-navy-800/80 transition-all" title="Switch Language">
+            <i class="fa-solid fa-globe text-gold-500"></i>
+            <span id="lang-label">EN</span>
+          </button>
+
+          <!-- Theme Toggle (Dark / Light) -->
+          <button id="theme-toggle" onclick="toggleTheme()" class="w-10 h-10 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-gold-500 dark:hover:border-gold-500 flex items-center justify-center bg-slate-100/70 dark:bg-navy-800/80 text-slate-700 dark:text-gold-400 transition-all" title="Toggle Theme">
+            <i id="theme-icon" class="fa-solid fa-sun text-base"></i>
+          </button>
+
+          <!-- Public CTA Button (Replaces old Admin button completely) -->
+          <button onclick="openConsultationModal()" class="hidden sm:flex px-4 py-2.5 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-xs sm:text-sm items-center gap-2 shadow-md hover:opacity-95 active:scale-95 transition-all">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span data-i18n="navConsult">احجز استشارة</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl border border-slate-300 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-navy-800 border-b border-slate-200 dark:border-slate-700 px-6 py-4 space-y-3">
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-2 font-semibold hover:text-gold-500" data-i18n="navHome">الرئيسية</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="block py-2 font-semibold hover:text-gold-500" data-i18n="navServices">الخدمات القانونية</a>
+      <a href="#articles" onclick="toggleMobileMenu()" class="block py-2 font-semibold hover:text-gold-500" data-i18n="navArticles">المقالات والأبحاث</a>
+      <a href="#courses" onclick="toggleMobileMenu()" class="block py-2 font-semibold hover:text-gold-500" data-i18n="navCourses">الأكاديمية والكورسات</a>
+      <a href="#consultation" onclick="toggleMobileMenu()" class="block py-2 font-semibold hover:text-gold-500" data-i18n="navConsult">احجز استشارة</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!--                         PUBLIC WEBSITE VIEW                               -->
+  <!-- ========================================================================= -->
+  <main id="public-view" class="pt-20">
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-[90vh] flex items-center legal-grid-bg overflow-hidden py-16 lg:py-24">
+      <!-- Ambient Glow Orbs -->
+      <div class="absolute top-20 start-10 w-72 h-72 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-10 end-10 w-96 h-96 bg-blue-600/10 dark:bg-gold-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Hero Text Content -->
+          <div class="lg:col-span-7 space-y-7 text-center lg:text-start">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-600 dark:text-gold-400 text-xs sm:text-sm font-bold animate-fade-in">
+              <span class="w-2 h-2 rounded-full bg-gold-500 animate-ping"></span>
+              <span data-i18n="heroBadge">الريادة في الحلول القانونية والتدريب القضائي المتخصص</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight font-heading text-slate-900 dark:text-white">
+              <span data-i18n="heroTitle1">نحمي حقوقك برؤية</span>
+              <span class="block text-gold-gradient mt-1" data-i18n="heroTitle2">قانونية عصرية وموثوقة</span>
+            </h1>
+
+            <p id="hero-desc-text" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed" data-i18n="heroDesc">
+              منصة ميزان القانونية تجمع بين الخبرة القضائية العريقة والتقنيات الحديثة لتقديم الاستشارات القانونية الفورية، الترافع في القضايا الكبرى، ونشر المعرفة القانونية عبر مقالات وكورسات احترافية معتمدة.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <button onclick="openConsultationModal()" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-600 text-navy-950 font-extrabold text-sm sm:text-base shadow-xl shadow-gold-500/25 hover:shadow-gold-500/40 hover:-translate-y-1 transition-all flex items-center gap-2.5 animate-pulse-gold">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span data-i18n="heroCtaPrimary">احجز استشارة قانونية الآن</span>
+              </button>
+              <a href="#courses" class="px-7 py-4 rounded-2xl bg-white dark:bg-navy-800 border border-slate-300 dark:border-slate-700 hover:border-gold-500 dark:hover:border-gold-500 text-slate-900 dark:text-white font-bold text-sm sm:text-base hover:-translate-y-1 transition-all flex items-center gap-2.5">
+                <i class="fa-solid fa-graduation-cap text-gold-500"></i>
+                <span data-i18n="heroCtaSecondary">استكشف الكورسات الكاملة</span>
+              </a>
+            </div>
+
+            <!-- Trust Stats Row -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 dark:border-slate-800/90 max-w-xl mx-auto lg:mx-0">
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-gold-600 dark:text-gold-400 counter" data-target="18">0</div>
+                <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium" data-i18n="statYears">عاماً من الخبرة</div>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-gold-600 dark:text-gold-400"><span class="counter" data-target="98">0</span>%</div>
+                <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium" data-i18n="statSuccess">نسبة نجاح القضايا</div>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-gold-600 dark:text-gold-400">+<span class="counter" data-target="1450">0</span></div>
+                <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium" data-i18n="statClients">استشارة وقضية</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Interactive Visual (Supports Custom Image OR Default Animated Scales) -->
+          <div class="lg:col-span-5 relative flex items-center justify-center">
+            <div class="relative w-full max-w-md aspect-square rounded-3xl bg-gradient-to-br from-white to-slate-100 dark:from-navy-800 dark:to-navy-950 border border-slate-200 dark:border-gold-500/30 shadow-2xl p-6 sm:p-8 flex items-center justify-center overflow-visible">
+              
+              <!-- Rotating Decorative Ring -->
+              <div class="absolute inset-6 rounded-full border border-dashed border-gold-500/30 animate-spin-slow pointer-events-none"></div>
+
+              <!-- Dynamic Visual Container -->
+              <div id="hero-visual-container" class="w-full h-full flex items-center justify-center rounded-2xl overflow-hidden">
+                <!-- Default Animated Scales of Justice SVG -->
+                <svg viewBox="0 0 400 360" class="w-full h-full drop-shadow-2xl">
+                  <defs>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#F3D98B" />
+                      <stop offset="50%" stop-color="#D4AF37" />
+                      <stop offset="100%" stop-color="#9A7214" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="130" y="310" width="140" height="16" rx="8" fill="url(#goldGrad)" />
+                  <rect x="155" y="294" width="90" height="16" rx="6" fill="url(#goldGrad)" opacity="0.85" />
+                  <rect x="193" y="75" width="14" height="220" rx="7" fill="url(#goldGrad)" />
+                  <circle cx="200" cy="65" r="14" fill="url(#goldGrad)" />
+                  <g class="scales-beam">
+                    <rect x="75" y="100" width="250" height="10" rx="5" fill="url(#goldGrad)" />
+                    <circle cx="200" cy="105" r="11" fill="#0B1120" stroke="#D4AF37" stroke-width="4" />
+                    <line x1="90" y1="108" x2="65" y2="195" stroke="#D4AF37" stroke-width="2.5" />
+                    <line x1="90" y1="108" x2="115" y2="195" stroke="#D4AF37" stroke-width="2.5" />
+                    <path d="M50 195 Q90 225 130 195 Z" fill="url(#goldGrad)" />
+                    <line x1="310" y1="108" x2="285" y2="195" stroke="#D4AF37" stroke-width="2.5" />
+                    <line x1="310" y1="108" x2="335" y2="195" stroke="#D4AF37" stroke-width="2.5" />
+                    <path d="M270 195 Q310 225 350 195 Z" fill="url(#goldGrad)" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Floating Badge 1 -->
+              <div class="absolute -top-4 -start-4 sm:-start-6 bg-white dark:bg-navy-800 border border-slate-200 dark:border-gold-500/40 rounded-2xl p-3.5 shadow-xl flex items-center gap-3 animate-float-slow z-10">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+                  <i class="fa-solid fa-circle-check text-lg"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-slate-900 dark:text-white" data-i18n="floatBadge1Title">استشارات معتمدة</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="floatBadge1Sub">سرية تامة 100%</p>
+                </div>
+              </div>
+
+              <!-- Floating Badge 2 -->
+              <div class="absolute -bottom-4 -end-4 sm:-end-6 bg-white dark:bg-navy-800 border border-slate-200 dark:border-gold-500/40 rounded-2xl p-3.5 shadow-xl flex items-center gap-3 animate-float-delayed z-10">
+                <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-500 flex items-center justify-center">
+                  <i class="fa-solid fa-award text-lg"></i>
+                </div>
+                <div>
+                  <p id="float-badge-2-title" class="text-xs font-bold text-slate-900 dark:text-white" data-i18n="floatBadge2Title">أكاديمية ميزان</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="floatBadge2Sub">شهادات تدريبية معتمدة</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. LEGAL SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 bg-white dark:bg-navy-950/60 border-y border-slate-200/70 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400" data-i18n="servicesTag">مجالات الممارسة القانونية</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold font-heading mt-2 text-slate-900 dark:text-white" data-i18n="servicesHeading">خدمات قانونية متكاملة للأفراد والشركات</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base" data-i18n="servicesSub">نقدم باقة شاملة من الخدمات القانونية الاحترافية المصممة لحماية مصالحك التجارية والشخصية بأعلى معايير الدقة.</p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="service-filters" class="flex flex-wrap justify-center gap-2.5 mb-10 reveal"></div>
+
+        <!-- Services Grid -->
+        <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. LEGAL ARTICLES & INSIGHTS SECTION ==================== -->
+    <section id="articles" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400" data-i18n="articlesTag">المدونة والمكتبة القانونية</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold font-heading mt-2 text-slate-900 dark:text-white" data-i18n="articlesHeading">أحدث المقالات والتحليلات القانونية</h2>
+          </div>
+
+          <div class="relative w-full md:w-80">
+            <i class="fa-solid fa-magnifying-glass absolute top-1/2 -translate-y-1/2 start-4 text-slate-400"></i>
+            <input type="text" id="article-search" oninput="renderArticles()" data-i18n-placeholder="searchArticlesPlaceholder" placeholder="ابحث في المقالات القانونية..." class="w-full ps-11 pe-4 py-3 rounded-xl bg-white dark:bg-navy-800 border border-slate-300 dark:border-slate-700 focus:border-gold-500 focus:outline-none text-sm" />
+          </div>
+        </div>
+
+        <!-- Articles Grid -->
+        <div id="articles-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FULL LEGAL COURSES ACADEMY SECTION ==================== -->
+    <section id="courses" class="py-20 bg-white dark:bg-navy-950/60 border-y border-slate-200/70 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/10 text-gold-600 dark:text-gold-400 text-xs font-bold mb-2">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span data-i18n="coursesTag">أكاديمية التدريب القانوني</span>
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 dark:text-white" data-i18n="coursesHeading">الكورسات القانونية الكاملة والتأهيل المهني</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base" data-i18n="coursesSub">برامج تدريبية متكاملة من الصفر حتى الاحتراف في صياغة العقود، التحكيم التجاري، والمرافعات العملية بإشراف نخبة من المستشارين.</p>
+        </div>
+
+        <!-- Courses Grid -->
+        <div id="courses-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CONSULTATION BOOKING SECTION ==================== -->
+    <section id="consultation" class="py-20 relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white border border-gold-500/30 shadow-2xl overflow-hidden grid lg:grid-cols-12 reveal">
+          
+          <!-- Info Column -->
+          <div class="lg:col-span-5 p-8 sm:p-10 bg-gradient-to-b from-gold-500/15 to-transparent flex flex-col justify-between border-b lg:border-b-0 lg:border-e border-gold-500/20">
+            <div class="space-y-5">
+              <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold" data-i18n="consultTag">تواصل مباشر مع مستشارينا</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold font-heading leading-snug" data-i18n="consultHeading">احجز جلستك الاستشارية بسرية واحترافية تامة</h2>
+              <p class="text-slate-300 text-sm leading-relaxed" data-i18n="consultDesc">
+                اختر التخصص القانوني المناسب، وحدد الموعد المفضل لديك سواء عبر الاجتماع المرئي أونلاين أو الحضور بمقر المكتب الرئيسي.
+              </p>
+            </div>
+
+            <div class="space-y-4 mt-8 pt-6 border-t border-slate-700/80 text-sm">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-gold-500/20 text-gold-400 flex items-center justify-center"><i class="fa-solid fa-phone"></i></div>
+                <span dir="ltr">+20 100 555 0199</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-gold-500/20 text-gold-400 flex items-center justify-center"><i class="fa-solid fa-envelope"></i></div>
+                <span>consult@mizan-legal.com</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-gold-500/20 text-gold-400 flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></div>
+                <span data-i18n="officeAddress">القاهرة - برج النيل الإداري، الدور 14</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Booking Form -->
+          <div class="lg:col-span-7 p-8 sm:p-10">
+            <form id="inline-consult-form" onsubmit="handleConsultationSubmit(event, 'inline')" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="formName">الاسم الكامل</label>
+                  <input type="text" name="clientName" required class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700 focus:border-gold-500 focus:outline-none text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="formPhone">رقم الهاتف / واتساب</label>
+                  <input type="tel" name="clientPhone" required class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700 focus:border-gold-500 focus:outline-none text-sm text-white" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="formService">التخصص القانوني</label>
+                  <select name="serviceType" id="inline-service-select" class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700 focus:border-gold-500 focus:outline-none text-sm text-white"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="formMode">نوع الاستشارة</label>
+                  <select name="consultMode" class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700 focus:border-gold-500 focus:outline-none text-sm text-white">
+                    <option value="Online Video" data-i18n="modeOnline">اجتماع أونلاين (Zoom / Meet)</option>
+                    <option value="In-Person Office" data-i18n="modeOffice">حضور بمقر المكتب</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="formDate">التاريخ المفضل</label>
+                <input type="date" name="consultDate" required class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700 focus:border-gold-500 focus:outline-none text-sm text-white" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5" data-i18n="formNotes">ملخص موضوع الاستشارة</label>
+                <textarea name="notes" rows="3" required class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700 focus:border-gold-500 focus:outline-none text-sm text-white"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-navy-950 font-extrabold text-sm hover:opacity-95 transition-all shadow-lg shadow-gold-500/20 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span data-i18n="formSubmit">تأكيد حجز الاستشارة</span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 dark:bg-navy-950 text-slate-400 border-t border-slate-800 py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div id="footer-logo-box" class="w-9 h-9 rounded-lg bg-gold-500 text-navy-950 flex items-center justify-center font-bold overflow-hidden">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </div>
+          <span id="footer-brand-name" class="text-white font-bold font-heading">ميزان للمحاماة</span>
+        </div>
+        <p id="footer-copy-text" class="text-xs text-center">© 2026 منصة ميزان للمحاماة والاستشارات القانونية والأكاديمية. جميع الحقوق محفوظة.</p>
+        <div class="flex items-center gap-4 text-base">
+          <a href="#" class="hover:text-gold-400 transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" class="hover:text-gold-400 transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="hover:text-gold-400 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!--               SEPARATE & HIDDEN ADMIN LOGIN GATE                          -->
+  <!-- ========================================================================= -->
+  <section id="admin-login-gate" class="hidden min-h-screen bg-slate-100 dark:bg-navy-950 flex items-center justify-center p-4 legal-grid-bg">
+    <div class="max-w-md w-full bg-white dark:bg-navy-900 border border-slate-200 dark:border-gold-500/30 rounded-3xl p-8 shadow-2xl modal-enter">
+      <div class="flex items-center justify-between mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-gold-500/15 text-gold-500 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <button onclick="exitAdminPortal()" class="text-xs font-bold text-slate-500 hover:text-gold-500 flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-right"></i>
+          <span data-i18n="backToSiteBtn">العودة للموقع</span>
+        </button>
+      </div>
+
+      <h1 class="text-2xl font-extrabold font-heading text-slate-900 dark:text-white" data-i18n="adminLoginTitle">بوابة الإدارة الخاصة</h1>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5" data-i18n="adminLoginSub">هذه الصفحة مخفية ومخصصة لمدير المنصة فقط. أدخل كلمة المرور للمتابعة.</p>
+
+      <form onsubmit="handleAdminLogin(event)" class="mt-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold mb-1.5" data-i18n="adminPassLabel">كلمة مرور الإدارة</label>
+          <div class="relative">
+            <input type="password" id="admin-login-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 focus:border-gold-500 focus:outline-none text-sm" />
+            <i class="fa-solid fa-lock absolute top-1/2 -translate-y-1/2 end-4 text-slate-400 text-xs"></i>
+          </div>
+          <p id="admin-login-error" class="hidden text-xs text-red-500 font-bold mt-1.5"></p>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-sm hover:opacity-95 transition-all shadow-lg shadow-gold-500/20">
+          <i class="fa-solid fa-right-to-bracket me-1.5"></i>
+          <span data-i18n="adminLoginBtn">دخول لوحة التحكم</span>
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
+        <span><i class="fa-solid fa-key text-gold-500 me-1"></i> Default: <code class="font-mono font-bold text-gold-600 dark:text-gold-400">admin123</code></span>
+        <span>Shortcut: <code class="font-mono">Ctrl+Shift+A</code></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!--               SEPARATE & DEDICATED ADMIN WORKSPACE VIEW                   -->
+  <!-- ========================================================================= -->
+  <section id="admin-view" class="hidden min-h-screen bg-slate-100 dark:bg-navy-950 pb-16">
+    
+    <!-- Dedicated Admin Top Bar -->
+    <div class="sticky top-0 z-40 glass-nav bg-white/90 dark:bg-navy-900/90 border-b border-slate-200 dark:border-gold-500/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gold-500 text-navy-950 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div>
+            <span class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white" data-i18n="adminDashboardTitle">لوحة تحكم إدارة المنصة</span>
+            <span id="firebase-status-pill" class="ms-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-navy-800 text-slate-600 dark:text-slate-400">
+              Local Storage
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold">
+            <i class="fa-solid fa-globe text-gold-500 me-1"></i><span id="admin-lang-label">EN</span>
+          </button>
+          <button onclick="toggleTheme()" class="w-8 h-8 rounded-lg border border-slate-300 dark:border-slate-700 flex items-center justify-center text-gold-500 text-xs">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+          </button>
+          <button onclick="exitAdminPortal()" class="px-3.5 py-1.5 rounded-lg bg-gold-500 text-navy-950 text-xs font-extrabold hover:opacity-90 flex items-center gap-1.5">
+            <i class="fa-solid fa-eye"></i>
+            <span data-i18n="viewSiteBtn">معاينة الموقع العام</span>
+          </button>
+          <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-red-500/15 text-red-500 hover:bg-red-500 hover:text-white text-xs font-bold transition-colors" title="Logout">
+            <i class="fa-solid fa-power-off"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      
+      <!-- Admin Navigation Tabs -->
+      <div class="flex flex-wrap gap-2 mb-8 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <button onclick="switchAdminTab('overview')" id="tab-btn-overview" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-navy-950 transition-all">
+          <i class="fa-solid fa-chart-pie me-1.5"></i><span data-i18n="tabOverview">نظرة عامة والحجوزات</span>
+        </button>
+        <button onclick="switchAdminTab('branding')" id="tab-btn-branding" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all">
+          <i class="fa-solid fa-palette me-1.5"></i><span data-i18n="tabBranding">هوية الموقع والألوان والخطوط</span>
+        </button>
+        <button onclick="switchAdminTab('firebase')" id="tab-btn-firebase" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all">
+          <i class="fa-solid fa-fire me-1.5 text-amber-500"></i><span data-i18n="tabFirebase">إعدادات Firebase والأمان</span>
+        </button>
+        <button onclick="switchAdminTab('services')" id="tab-btn-services" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all">
+          <i class="fa-solid fa-briefcase me-1.5"></i><span data-i18n="tabServices">الخدمات</span>
+        </button>
+        <button onclick="switchAdminTab('articles')" id="tab-btn-articles" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all">
+          <i class="fa-solid fa-newspaper me-1.5"></i><span data-i18n="tabArticles">المقالات</span>
+        </button>
+        <button onclick="switchAdminTab('courses')" id="tab-btn-courses" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all">
+          <i class="fa-solid fa-graduation-cap me-1.5"></i><span data-i18n="tabCourses">الكورسات</span>
+        </button>
+      </div>
+
+      <!-- ==================== ADMIN TAB 1: OVERVIEW & BOOKINGS ==================== -->
+      <div id="admin-tab-overview" class="admin-tab-content space-y-8">
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-6 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500" data-i18n="kpiServices">الخدمات القانونية</span>
+              <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-500 flex items-center justify-center"><i class="fa-solid fa-scale-balanced"></i></div>
+            </div>
+            <div id="kpi-services-count" class="text-3xl font-extrabold mt-3 text-slate-900 dark:text-white">0</div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500" data-i18n="kpiArticles">المقالات المنشورة</span>
+              <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center"><i class="fa-solid fa-feather-pointed"></i></div>
+            </div>
+            <div id="kpi-articles-count" class="text-3xl font-extrabold mt-3 text-slate-900 dark:text-white">0</div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500" data-i18n="kpiCourses">الكورسات التدريبية</span>
+              <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center"><i class="fa-solid fa-video"></i></div>
+            </div>
+            <div id="kpi-courses-count" class="text-3xl font-extrabold mt-3 text-slate-900 dark:text-white">0</div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500" data-i18n="kpiConsults">طلبات الاستشارات</span>
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center"><i class="fa-solid fa-calendar-check"></i></div>
+            </div>
+            <div id="kpi-consults-count" class="text-3xl font-extrabold mt-3 text-slate-900 dark:text-white">0</div>
+          </div>
+        </div>
+
+        <!-- Consultation Bookings Management Table -->
+        <div class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white" data-i18n="recentBookingsTitle">أحدث طلبات الاستشارات القانونية الواردة</h3>
+            <button onclick="resetDemoData()" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-red-500 hover:text-red-500 transition-colors">
+              <i class="fa-solid fa-rotate-left me-1"></i><span data-i18n="resetDataBtn">استعادة الافتراضي</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-start border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-navy-950 text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <th class="p-4 text-start font-bold" data-i18n="thClient">العميل</th>
+                  <th class="p-4 text-start font-bold" data-i18n="thSpecialty">التخصص</th>
+                  <th class="p-4 text-start font-bold" data-i18n="thDate">الموعد والنوع</th>
+                  <th class="p-4 text-start font-bold" data-i18n="thStatus">الحالة</th>
+                  <th class="p-4 text-start font-bold" data-i18n="thAction">إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="admin-consultations-tbody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== ADMIN TAB 2: BRANDING, COLORS, FONTS & IMAGES ==================== -->
+      <div id="admin-tab-branding" class="admin-tab-content hidden space-y-8">
+        <form onsubmit="handleSaveBranding(event)" class="grid lg:grid-cols-12 gap-8">
+          
+          <!-- Left Column: Site Identity, Logo & Hero Image -->
+          <div class="lg:col-span-6 space-y-6">
+            
+            <!-- 1. Site Name & Subtitle -->
+            <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+              <h3 class="text-lg font-extrabold flex items-center gap-2 text-slate-900 dark:text-white">
+                <i class="fa-solid fa-signature text-gold-500"></i>
+                <span data-i18n="brandIdentityHeading">اسم الموقع والهوية النصية</span>
+              </h3>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold mb-1" data-i18n="labelSiteNameAr">اسم الموقع (بالعربية)</label>
+                  <input type="text" id="set-name-ar" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1" data-i18n="labelSiteNameEn">Site Name (English)</label>
+                  <input type="text" id="set-name-en" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="labelSiteSub">الشعار الفرعي (Subtitle)</label>
+                <input type="text" id="set-sub" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+              </div>
+            </div>
+
+            <!-- 2. Logo & Website Images -->
+            <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-5">
+              <h3 class="text-lg font-extrabold flex items-center gap-2 text-slate-900 dark:text-white">
+                <i class="fa-solid fa-images text-gold-500"></i>
+                <span data-i18n="brandImagesHeading">تغيير اللوجو وصور الموقع</span>
+              </h3>
+
+              <!-- Custom Logo Uploader / URL -->
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-bold" data-i18n="labelLogoImg">شعار الموقع (Logo)</label>
+                  <button type="button" onclick="clearCustomImage('set-logo-url')" class="text-[11px] text-red-500 hover:underline" data-i18n="btnUseDefaultIcon">استخدام الأيقونة الافتراضية</button>
+                </div>
+                <div class="flex items-center gap-3">
+                  <img id="preview-logo-img" src="" alt="Logo Preview" class="w-12 h-12 rounded-xl object-cover border border-gold-500/40 hidden" />
+                  <input type="text" id="set-logo-url" oninput="updateBrandingPreviews()" placeholder="رابط صورة اللوجو أو ارفع ملف من جهازك..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs" />
+                  <label class="px-3 py-2 rounded-xl bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-bold cursor-pointer hover:bg-gold-500/25 shrink-0">
+                    <i class="fa-solid fa-upload me-1"></i><span>رفع</span>
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 'set-logo-url')" class="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- Hero Main Image Uploader / URL -->
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-bold" data-i18n="labelHeroImg">صورة الواجهة الرئيسية (Hero Section Image)</label>
+                  <button type="button" onclick="clearCustomImage('set-hero-url')" class="text-[11px] text-red-500 hover:underline" data-i18n="btnUseDefaultScales">استخدام الميزان المتحرك</button>
+                </div>
+                <div class="flex items-center gap-3">
+                  <img id="preview-hero-img" src="" alt="Hero Preview" class="w-14 h-14 rounded-xl object-cover border border-gold-500/40 hidden" />
+                  <input type="text" id="set-hero-url" oninput="updateBrandingPreviews()" placeholder="رابط صورة الواجهة أو ارفع صورة من جهازك..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs" />
+                  <label class="px-3 py-2 rounded-xl bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-bold cursor-pointer hover:bg-gold-500/25 shrink-0">
+                    <i class="fa-solid fa-upload me-1"></i><span>رفع</span>
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 'set-hero-url')" class="hidden" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Colors & Fonts -->
+          <div class="lg:col-span-6 space-y-6">
+            
+            <!-- 3. Theme Colors & Presets -->
+            <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold flex items-center gap-2 text-slate-900 dark:text-white">
+                  <i class="fa-solid fa-swatchbook text-gold-500"></i>
+                  <span data-i18n="brandColorsHeading">ألوان الموقع والثيم</span>
+                </h3>
+                <button type="button" onclick="resetOriginalColors()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 hover:bg-gold-500 hover:text-navy-950 text-xs font-bold transition-colors">
+                  <i class="fa-solid fa-rotate-left me-1"></i><span data-i18n="resetColorsBtn">الألوان الافتراضية الأصلية</span>
+                </button>
+              </div>
+
+              <!-- Quick Luxury Palettes -->
+              <div>
+                <span class="block text-xs font-bold text-slate-500 mb-2" data-i18n="presetPalettesLabel">قوالب ألوان اختيارية (أو اختر ألوانك بنفسك):</span>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="resetOriginalColors()" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold flex items-center gap-2 hover:border-gold-500">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#D4AF37]"></span> الافتراضي الأصلي
+                  </button>
+                  <button type="button" onclick="applyColorPreset('#10B981', '#061412', '#F4FBF8')" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold flex items-center gap-2 hover:border-emerald-500">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#10B981]"></span> الزمردي
+                  </button>
+                  <button type="button" onclick="applyColorPreset('#38BDF8', '#09111E', '#F5F9FF')" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold flex items-center gap-2 hover:border-sky-500">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#38BDF8]"></span> الأزرق القضائي
+                  </button>
+                  <button type="button" onclick="applyColorPreset('#E11D48', '#14080D', '#FFF5F7')" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold flex items-center gap-2 hover:border-rose-500">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#E11D48]"></span> العنابي
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-4">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                  <label class="block text-[11px] font-bold mb-1.5" data-i18n="colorPrimaryLabel">اللون الأساسي (Accent)</label>
+                  <input type="color" id="set-color-primary" oninput="livePreviewThemeColors()" class="w-full h-10 rounded-lg cursor-pointer bg-transparent border-0" />
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                  <label class="block text-[11px] font-bold mb-1.5" data-i18n="colorDarkBgLabel">خلفية الوضع الليلي</label>
+                  <input type="color" id="set-color-dark" oninput="livePreviewThemeColors()" class="w-full h-10 rounded-lg cursor-pointer bg-transparent border-0" />
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                  <label class="block text-[11px] font-bold mb-1.5" data-i18n="colorLightBgLabel">خلفية الوضع النهاري</label>
+                  <input type="color" id="set-color-light" oninput="livePreviewThemeColors()" class="w-full h-10 rounded-lg cursor-pointer bg-transparent border-0" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Typography & Fonts -->
+            <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+              <h3 class="text-lg font-extrabold flex items-center gap-2 text-slate-900 dark:text-white">
+                <i class="fa-solid fa-font text-gold-500"></i>
+                <span data-i18n="brandFontsHeading">خطوط الموقع (عربي / إنجليزي)</span>
+              </h3>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold mb-1" data-i18n="fontArLabel">الخط العربي (Arabic Font)</label>
+                  <select id="set-font-ar" onchange="livePreviewFonts()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm">
+                    <option value="Cairo">Cairo (كايرو العصري)</option>
+                    <option value="Tajawal">Tajawal (تجول الأنيق)</option>
+                    <option value="Almarai">Almarai (المراعي الواضح)</option>
+                    <option value="IBM Plex Sans Arabic">IBM Plex Arabic (احترافي)</option>
+                    <option value="Amiri">Amiri (أميري الكلاسيكي القضائي)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1" data-i18n="fontEnLabel">الخط الإنجليزي (English Font)</label>
+                  <select id="set-font-en" onchange="livePreviewFonts()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm">
+                    <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+                    <option value="Playfair Display">Playfair Display (Luxury Serif)</option>
+                    <option value="Inter">Inter (Modern Clean)</option>
+                    <option value="Montserrat">Montserrat (Bold Geometric)</option>
+                    <option value="Merriweather">Merriweather (Editorial Legal)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Save Branding Button -->
+            <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-600 text-navy-950 font-extrabold text-sm shadow-xl shadow-gold-500/20 hover:opacity-95 transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span data-i18n="btnSaveBranding">حفظ وتطبيق الهوية والألوان والخطوط فوراً</span>
+            </button>
+
+          </div>
+        </form>
+      </div>
+
+      <!-- ==================== ADMIN TAB 3: FIREBASE SETTINGS & SECURITY ==================== -->
+      <div id="admin-tab-firebase" class="admin-tab-content hidden grid lg:grid-cols-12 gap-8">
+        
+        <!-- Firebase Configuration Form -->
+        <div class="lg:col-span-7 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold flex items-center gap-2 text-slate-900 dark:text-white">
+              <i class="fa-solid fa-fire text-amber-500"></i>
+              <span data-i18n="firebaseHeading">إعدادات الربط مع Firebase</span>
+            </h3>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="fb-enabled" class="w-4 h-4 accent-amber-500 rounded" />
+              <span class="text-xs font-bold text-emerald-500" data-i18n="fbEnableSync">تفعيل المزامنة السحابية</span>
+            </label>
+          </div>
+
+          <!-- Quick JSON/Config Snippet Auto-Parser -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 space-y-2">
+            <label class="block text-xs font-bold text-gold-600 dark:text-gold-400" data-i18n="fbPasteSnippetLabel">لصق سريع: الصق كود firebaseConfig هنا لتعبئة الحقول تلقائياً</label>
+            <div class="flex gap-2">
+              <textarea id="fb-raw-snippet" rows="2" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "..." };' class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs font-mono"></textarea>
+              <button type="button" onclick="parseFirebaseSnippet()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-gold-500 text-white dark:text-navy-950 text-xs font-bold shrink-0">
+                <i class="fa-solid fa-wand-magic-sparkles me-1"></i><span data-i18n="fbParseBtn">استخراج</span>
+              </button>
+            </div>
+          </div>
+
+          <form onsubmit="handleSaveFirebase(event)" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">API Key (`apiKey`)</label>
+                <input type="text" id="fb-apiKey" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-xs font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Auth Domain (`authDomain`)</label>
+                <input type="text" id="fb-authDomain" placeholder="your-app.firebaseapp.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-xs font-mono" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">Project ID (`projectId`)</label>
+                <input type="text" id="fb-projectId" placeholder="your-project-id" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-xs font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Storage Bucket (`storageBucket`)</label>
+                <input type="text" id="fb-storageBucket" placeholder="your-app.appspot.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-xs font-mono" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">Messaging Sender ID (`messagingSenderId`)</label>
+                <input type="text" id="fb-messagingSenderId" placeholder="1234567890" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-xs font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">App ID (`appId`)</label>
+                <input type="text" id="fb-appId" placeholder="1:123456:web:abcdef" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-xs font-mono" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1">Database URL (`databaseURL` - Optional)</label>
+              <input type="text" id="fb-databaseURL" placeholder="https://your-app-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-xs font-mono" />
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="submit" class="flex-1 py-3 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-sm hover:opacity-95 transition-all">
+                <i class="fa-solid fa-cloud-arrow-up me-1.5"></i><span data-i18n="fbSaveBtn">حفظ إعدادات Firebase ومزامنة البيانات</span>
+              </button>
+              <button type="button" onclick="syncToFirebaseNow(true)" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-gold-500 text-xs font-bold">
+                <i class="fa-solid fa-rotate me-1"></i><span data-i18n="fbTestBtn">اختبار الاتصال الآن</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Admin Password & Secret Access Guide -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+            <h3 class="text-lg font-extrabold flex items-center gap-2 text-slate-900 dark:text-white">
+              <i class="fa-solid fa-user-lock text-gold-500"></i>
+              <span data-i18n="adminSecurityHeading">تغيير كلمة مرور الأدمن</span>
+            </h3>
+            <form onsubmit="handleChangeAdminPassword(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="newPassLabel">كلمة المرور الجديدة</label>
+                <input type="password" id="new-admin-pass" required minlength="4" placeholder="أدخل كلمة مرور قوية..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-gold-500 text-white dark:text-navy-950 font-bold text-xs">
+                <span data-i18n="updatePassBtn">تحديث كلمة المرور</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-gradient-to-br from-navy-900 to-navy-950 text-white rounded-2xl border border-gold-500/30 p-6 space-y-3">
+            <h4 class="font-extrabold text-gold-400 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-eye-slash"></i>
+              <span data-i18n="secretAccessTitle">طرق الدخول السرية لصفحة الأدمن</span>
+            </h4>
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="secretAccessDesc">
+              تم إخفاء زر لوحة التحكم تماماً عن الزوار. يمكنك الوصول لهذه الصفحة في أي وقت عبر إحدى الطرق التالية:
+            </p>
+            <ul class="text-xs text-slate-300 space-y-2 pt-1">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-link text-gold-400"></i> إضافة <code class="bg-navy-800 px-1.5 py-0.5 rounded text-gold-300">#admin</code> أو <code class="bg-navy-800 px-1.5 py-0.5 rounded text-gold-300">?admin=1</code> لرابط الموقع</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-keyboard text-gold-400"></i> الضغط على <code class="bg-navy-800 px-1.5 py-0.5 rounded text-gold-300">Ctrl + Shift + A</code> من لوحة المفاتيح</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-computer-mouse text-gold-400"></i> الضغط 5 مرات متتالية على شعار الموقع في الأعلى</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== ADMIN TAB 4: MANAGE SERVICES ==================== -->
+      <div id="admin-tab-services" class="admin-tab-content hidden grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 h-fit">
+          <h3 class="text-lg font-extrabold mb-5 flex items-center gap-2 text-slate-900 dark:text-white">
+            <i class="fa-solid fa-plus-circle text-gold-500"></i>
+            <span data-i18n="addServiceHeading">إضافة خدمة قانونية جديدة</span>
+          </h3>
+          <form onsubmit="handleAddService(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="labelTitleAr">عنوان الخدمة (بالعربية)</label>
+              <input type="text" id="srv-title-ar" required placeholder="مثال: تأسيس الشركات والاستثمار" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="labelTitleEn">Service Title (English)</label>
+              <input type="text" id="srv-title-en" required placeholder="e.g., Corporate Formation & Investment" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="labelCategory">التصنيف</label>
+                <select id="srv-category" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm">
+                  <option value="corporate">Corporate / شركات</option>
+                  <option value="litigation">Litigation / تقاضي</option>
+                  <option value="realestate">Real Estate / عقارات</option>
+                  <option value="ip">IP & Tech / ملكية فكرية</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="labelIcon">الأيقونة</label>
+                <select id="srv-icon" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm">
+                  <option value="fa-building-shield">🏢 شركات (Building)</option>
+                  <option value="fa-gavel">⚖️ محاكم وتقاضي (Gavel)</option>
+                  <option value="fa-file-signature">📝 عقود (Contract)</option>
+                  <option value="fa-landmark">🏛️ عقارات (Landmark)</option>
+                  <option value="fa-lightbulb">💡 ملكية فكرية (IP)</option>
+                  <option value="fa-user-shield">🛡️ جنائي وحماية (Defense)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="labelDescAr">وصف الخدمة (بالعربية)</label>
+              <textarea id="srv-desc-ar" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="labelDescEn">Service Description (English)</label>
+              <textarea id="srv-desc-en" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-sm hover:opacity-95 transition-all">
+              <i class="fa-solid fa-plus me-1.5"></i> <span data-i18n="btnPublishService">نشر الخدمة فوراً</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6">
+          <h3 class="text-lg font-extrabold mb-5 text-slate-900 dark:text-white" data-i18n="existingServicesHeading">الخدمات القانونية الحالية على المنصة</h3>
+          <div id="admin-services-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- ==================== ADMIN TAB 5: PUBLISH ARTICLES ==================== -->
+      <div id="admin-tab-articles" class="admin-tab-content hidden grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-6 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 h-fit">
+          <h3 class="text-lg font-extrabold mb-5 flex items-center gap-2 text-slate-900 dark:text-white">
+            <i class="fa-solid fa-pen-nib text-gold-500"></i>
+            <span data-i18n="addArticleHeading">نشر مقال قانوني جديد</span>
+          </h3>
+          <form onsubmit="handleAddArticle(event)" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="labelArtTitleAr">عنوان المقال (عربي)</label>
+                <input type="text" id="art-title-ar" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="labelArtTitleEn">Article Title (English)</label>
+                <input type="text" id="art-title-en" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="labelAuthor">اسم الكاتب / المستشار</label>
+                <input type="text" id="art-author" required value="د. طارق المنصوري" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="labelArtCat">التصنيف القانوني</label>
+                <input type="text" id="art-category" required value="القانون التجاري / Commercial Law" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+              </div>
+            </div>
+
+            <!-- Article Cover Image Upload / URL -->
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="labelCoverImg">صورة غلاف المقال (اختياري)</label>
+              <div class="flex gap-2">
+                <input type="text" id="art-image-url" placeholder="رابط الصورة أو ارفع صورة..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-xs" />
+                <label class="px-3 py-2 rounded-xl bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-bold cursor-pointer">
+                  <i class="fa-solid fa-image"></i>
+                  <input type="file" accept="image/*" onchange="handleImageUpload(event, 'art-image-url')" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="labelArtContentAr">محتوى المقال الكامل (عربي)</label>
+              <textarea id="art-content-ar" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="labelArtContentEn">Full Article Content (English)</label>
+              <textarea id="art-content-en" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-sm hover:opacity-95 transition-all">
+              <i class="fa-solid fa-paper-plane me-1.5"></i> <span data-i18n="btnPublishArticle">نشر المقال في المدونة</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-6 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6">
+          <h3 class="text-lg font-extrabold mb-5 text-slate-900 dark:text-white" data-i18n="existingArticlesHeading">المقالات المنشورة حالياً</h3>
+          <div id="admin-articles-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- ==================== ADMIN TAB 6: UPLOAD FULL COURSES ==================== -->
+      <div id="admin-tab-courses" class="admin-tab-content hidden grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-6 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 h-fit">
+          <h3 class="text-lg font-extrabold mb-5 flex items-center gap-2 text-slate-900 dark:text-white">
+            <i class="fa-solid fa-graduation-cap text-gold-500"></i>
+            <span data-i18n="addCourseHeading">رفع كورس قانوني متكامل</span>
+          </h3>
+          <form onsubmit="handleAddCourse(event)" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="labelCourseTitleAr">عنوان الكورس (عربي)</label>
+                <input type="text" id="crs-title-ar" required placeholder="مثال: دبلومة صياغة العقود الدولية" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="labelCourseTitleEn">Course Title (English)</label>
+                <input type="text" id="crs-title-en" required placeholder="e.g., International Contract Drafting Diploma" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="labelInstructor">المحاضر</label>
+                <input type="text" id="crs-instructor" required value="أ.د. سارة الشافعي" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="labelDuration">المدة (ساعات)</label>
+                <input type="text" id="crs-duration" required value="24h" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="labelPrice">السعر ($)</label>
+                <input type="number" id="crs-price" required value="149" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+              </div>
+            </div>
+
+            <!-- Course Cover Image Upload / URL -->
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="labelCourseCover">صورة غلاف الكورس (اختياري)</label>
+              <div class="flex gap-2">
+                <input type="text" id="crs-image-url" placeholder="رابط الصورة أو ارفع صورة..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-xs" />
+                <label class="px-3 py-2 rounded-xl bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-bold cursor-pointer">
+                  <i class="fa-solid fa-image"></i>
+                  <input type="file" accept="image/*" onchange="handleImageUpload(event, 'crs-image-url')" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="labelCourseDescAr">وصف الكورس (عربي)</label>
+              <textarea id="crs-desc-ar" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="labelCourseDescEn">Course Description (English)</label>
+              <textarea id="crs-desc-en" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-gold-600 dark:text-gold-400" data-i18n="curriculumBuilderLabel">محتوى المنهج والدروس (أضف دروس الكورس)</span>
+                <button type="button" onclick="addLessonInputRow()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-gold-500/20 text-gold-600 dark:text-gold-400 hover:bg-gold-500/30">
+                  <i class="fa-solid fa-plus"></i> <span data-i18n="addLessonBtn">إضافة درس</span>
+                </button>
+              </div>
+              <div id="course-lessons-inputs" class="space-y-2">
+                <input type="text" class="lesson-input w-full px-3 py-2 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs" placeholder="الدرس 1: مقدمة وأساسيات الصياغة / Lesson 1: Introduction" required />
+                <input type="text" class="lesson-input w-full px-3 py-2 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs" placeholder="الدرس 2: البنود الجوهرية والضمانات / Lesson 2: Core Clauses" required />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-sm hover:opacity-95 transition-all">
+              <i class="fa-solid fa-cloud-arrow-up me-1.5"></i> <span data-i18n="btnPublishCourse">رفع ونشر الكورس الكامل</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-6 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6">
+          <h3 class="text-lg font-extrabold mb-5 text-slate-900 dark:text-white" data-i18n="existingCoursesHeading">الكورسات المتاحة في الأكاديمية</h3>
+          <div id="admin-courses-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!--                         INTERACTIVE MODALS                                -->
+  <!-- ========================================================================= -->
+
+  <!-- 1. Article Reader Modal -->
+  <div id="article-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-gold-500/30 rounded-3xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-10 relative modal-enter shadow-2xl">
+      <button onclick="closeModal('article-modal')" class="absolute top-5 end-5 w-10 h-10 rounded-full bg-slate-100 dark:bg-navy-800 flex items-center justify-center hover:text-gold-500 transition-colors">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div id="article-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 2. Course Curriculum & Interactive Player Modal -->
+  <div id="course-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-gold-500/30 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative modal-enter shadow-2xl">
+      <button onclick="closeModal('course-modal')" class="absolute top-5 end-5 w-10 h-10 rounded-full bg-slate-100 dark:bg-navy-800 flex items-center justify-center hover:text-gold-500 transition-colors">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div id="course-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 3. Quick Consultation Modal -->
+  <div id="consult-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-gold-500/30 rounded-3xl max-w-xl w-full p-6 sm:p-8 relative modal-enter shadow-2xl">
+      <button onclick="closeModal('consult-modal')" class="absolute top-5 end-5 w-10 h-10 rounded-full bg-slate-100 dark:bg-navy-800 flex items-center justify-center hover:text-gold-500 transition-colors">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div class="mb-6">
+        <span class="text-xs font-bold text-gold-500 uppercase tracking-wider" data-i18n="modalConsultTag">حجز سريع</span>
+        <h3 class="text-2xl font-extrabold font-heading mt-1 text-slate-900 dark:text-white" data-i18n="modalConsultTitle">احجز استشارتك القانونية</h3>
+      </div>
+      <form onsubmit="handleConsultationSubmit(event, 'modal')" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold mb-1" data-i18n="formName">الاسم الكامل</label>
+          <input type="text" name="clientName" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1" data-i18n="formPhone">رقم الهاتف</label>
+            <input type="tel" name="clientPhone" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1" data-i18n="formDate">التاريخ</label>
+            <input type="date" name="consultDate" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1" data-i18n="formService">الخدمة / التخصص</label>
+          <select name="serviceType" id="modal-service-select" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1" data-i18n="formMode">طريقة الاستشارة</label>
+          <select name="consultMode" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm">
+            <option value="Online Video" data-i18n="modeOnline">اجتماع أونلاين (Zoom / Meet)</option>
+            <option value="In-Person Office" data-i18n="modeOffice">حضور بمقر المكتب</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1" data-i18n="formNotes">تفاصيل الاستشارة</label>
+          <textarea name="notes" rows="2" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-sm hover:opacity-95 transition-all">
+          <span data-i18n="formSubmit">تأكيد الحجز الآن</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!--                         APPLICATION LOGIC & FIREBASE SYNC                 -->
+  <!-- ========================================================================= -->
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    let fbApp = null;
+    let fbDb = null;
+    let fbUnsubscribe = null;
+
+    window.initFirebaseCloudSync = async function(config, showFeedback = false) {
+      try {
+        if (!config || !config.apiKey || !config.projectId) {
+          updateFirebaseStatusUI(false, "Local Storage");
+          return false;
+        }
+
+        if (fbUnsubscribe) {
+          fbUnsubscribe();
+          fbUnsubscribe = null;
+        }
+        if (getApps().length > 0) {
+          await Promise.all(getApps().map(app => deleteApp(app)));
+        }
+
+        fbApp = initializeApp(config);
+        fbDb = getFirestore(fbApp);
+
+        const docRef = doc(fbDb, "mizan_platform", "live_state");
+        const snap = await getDoc(docRef);
+
+        if (snap.exists()) {
+          const remoteData = snap.data();
+          if (remoteData && remoteData.payload) {
+            window.appState.data = { ...window.appState.data, ...remoteData.payload };
+            localStorage.setItem('mizan_platform_data', JSON.stringify(window.appState.data));
+            window.applyBrandingAndTheme();
+            window.renderAll();
+          }
+        } else {
+          await setDoc(docRef, {
+            payload: window.appState.data,
+            updatedAt: new Date().toISOString()
+          });
+        }
+
+        // Real-time listener for instant multi-device sync
+        fbUnsubscribe = onSnapshot(docRef, (snapshot) => {
+          if (snapshot.exists() && !window._isPushingToFirebase) {
+            const incoming = snapshot.data()?.payload;
+            if (incoming) {
+              window.appState.data = { ...window.appState.data, ...incoming };
+              localStorage.setItem('mizan_platform_data', JSON.stringify(window.appState.data));
+              window.applyBrandingAndTheme();
+              window.renderAll();
+            }
+          }
+        });
+
+        updateFirebaseStatusUI(true, `Firebase: ${config.projectId}`);
+        if (showFeedback) {
+          window.showToast(window.appState.lang === 'ar' ? 'تم الاتصال ومزامنة البيانات مع Firebase بنجاح!' : 'Connected & synced with Firebase successfully!');
+        }
+        return true;
+      } catch (err) {
+        console.error("Firebase Sync Error:", err);
+        updateFirebaseStatusUI(false, "Firebase Error");
+        if (showFeedback) {
+          window.showToast(window.appState.lang === 'ar' ? 'تعذر الاتصال بـ Firebase: تأكد من صحة المفاتيح وصلاحيات Firestore' : 'Firebase connection failed: Check credentials & Firestore rules');
+        }
+        return false;
+      }
+    };
+
+    window.pushDataToFirebase = async function() {
+      if (!fbDb || !window.appState.firebaseConfig?.enabled) return;
+      try {
+        window._isPushingToFirebase = true;
+        const docRef = doc(fbDb, "mizan_platform", "live_state");
+        await setDoc(docRef, {
+          payload: window.appState.data,
+          updatedAt: new Date().toISOString()
+        });
+      } catch (e) {
+        console.warn("Firestore write skipped:", e);
+      } finally {
+        setTimeout(() => { window._isPushingToFirebase = false; }, 400);
+      }
+    };
+
+    function updateFirebaseStatusUI(connected, label) {
+      const pill = document.getElementById('firebase-status-pill');
+      if (!pill) return;
+      pill.textContent = label;
+      pill.className = connected
+        ? 'ms-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30'
+        : 'ms-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-navy-800 text-slate-600 dark:text-slate-400';
+    }
+  </script>
+
+  <script>
+    // ==================== 1. TRANSLATIONS DICTIONARY (AR / EN) ====================
+    const i18n = {
+      ar: {
+        navHome: "الرئيسية",
+        navServices: "الخدمات القانونية",
+        navArticles: "المقالات والأبحاث",
+        navCourses: "الأكاديمية والكورسات",
+        navConsult: "احجز استشارة",
+        backToSiteBtn: "العودة للموقع",
+        heroBadge: "الريادة في الحلول القانونية والتدريب القضائي المتخصص",
+        heroTitle1: "نحمي حقوقك برؤية",
+        heroTitle2: "قانونية عصرية وموثوقة",
+        heroCtaPrimary: "احجز استشارة قانونية الآن",
+        heroCtaSecondary: "استكشف الكورسات الكاملة",
+        statYears: "عاماً من الخبرة",
+        statSuccess: "نسبة نجاح القضايا",
+        statClients: "استشارة وقضية",
+        floatBadge1Title: "استشارات معتمدة",
+        floatBadge1Sub: "سرية تامة 100%",
+        floatBadge2Sub: "شهادات تدريبية معتمدة",
+        servicesTag: "مجالات الممارسة القانونية",
+        servicesHeading: "خدمات قانونية متكاملة للأفراد والشركات",
+        servicesSub: "نقدم باقة شاملة من الخدمات القانونية الاحترافية المصممة لحماية مصالحك التجارية والشخصية بأعلى معايير الدقة.",
+        filterAll: "جميع التخصصات",
+        filterCorporate: "الشركات والاستثمار",
+        filterLitigation: "التقاضي والتحكيم",
+        filterRealEstate: "العقارات والإنشاءات",
+        filterIP: "الملكية الفكرية والتقنية",
+        requestServiceBtn: "اطلب الخدمة",
+        articlesTag: "المدونة والمكتبة القانونية",
+        articlesHeading: "أحدث المقالات والتحليلات القانونية",
+        searchArticlesPlaceholder: "ابحث في المقالات القانونية...",
+        readMoreBtn: "اقرأ المقال كاملاً",
+        minRead: "دقائق قراءة",
+        coursesTag: "أكاديمية التدريب القانوني",
+        coursesHeading: "الكورسات القانونية الكاملة والتأهيل المهني",
+        coursesSub: "برامج تدريبية متكاملة من الصفر حتى الاحتراف في صياغة العقود، التحكيم التجاري، والمرافعات العملية بإشراف نخبة من المستشارين.",
+        lessonsCount: "دروس متكاملة",
+        enrollCourseBtn: "عرض المنهج والبدء",
+        consultTag: "تواصل مباشر مع مستشارينا",
+        consultHeading: "احجز جلستك الاستشارية بسرية واحترافية تامة",
+        consultDesc: "اختر التخصص القانوني المناسب، وحدد الموعد المفضل لديك سواء عبر الاجتماع المرئي أونلاين أو الحضور بمقر المكتب الرئيسي.",
+        officeAddress: "القاهرة - برج النيل الإداري، الدور 14",
+        formName: "الاسم الكامل",
+        formPhone: "رقم الهاتف / واتساب",
+        formService: "التخصص القانوني",
+        formMode: "نوع الاستشارة",
+        modeOnline: "اجتماع أونلاين (Zoom / Meet)",
+        modeOffice: "حضور بمقر المكتب",
+        formDate: "التاريخ المفضل",
+        formNotes: "ملخص موضوع الاستشارة",
+        formSubmit: "تأكيد حجز الاستشارة",
+        adminLoginTitle: "بوابة الإدارة الخاصة",
+        adminLoginSub: "هذه الصفحة مخفية ومخصصة لمدير المنصة فقط. أدخل كلمة المرور للمتابعة.",
+        adminPassLabel: "كلمة مرور الإدارة",
+        adminLoginBtn: "دخول لوحة التحكم",
+        adminDashboardTitle: "لوحة تحكم إدارة المنصة",
+        resetDataBtn: "استعادة الافتراضي",
+        viewSiteBtn: "معاينة الموقع العام",
+        tabOverview: "نظرة عامة والحجوزات",
+        tabBranding: "هوية الموقع والألوان والخطوط",
+        tabFirebase: "إعدادات Firebase والأمان",
+        tabServices: "الخدمات",
+        tabArticles: "المقالات",
+        tabCourses: "الكورسات",
+        kpiServices: "الخدمات القانونية",
+        kpiArticles: "المقالات المنشورة",
+        kpiCourses: "الكورسات التدريبية",
+        kpiConsults: "طلبات الاستشارات",
+        recentBookingsTitle: "أحدث طلبات الاستشارات القانونية الواردة",
+        thClient: "العميل",
+        thSpecialty: "التخصص",
+        thDate: "الموعد والنوع",
+        thStatus: "الحالة",
+        thAction: "إجراء",
+        brandIdentityHeading: "اسم الموقع والهوية النصية",
+        labelSiteNameAr: "اسم الموقع (بالعربية)",
+        labelSiteNameEn: "Site Name (English)",
+        labelSiteSub: "الشعار الفرعي (Subtitle)",
+        brandImagesHeading: "تغيير اللوجو وصور الموقع",
+        labelLogoImg: "شعار الموقع (Logo)",
+        btnUseDefaultIcon: "استخدام الأيقونة الافتراضية",
+        labelHeroImg: "صورة الواجهة الرئيسية (Hero Section Image)",
+        btnUseDefaultScales: "استخدام الميزان المتحرك",
+        brandColorsHeading: "ألوان الموقع والثيم",
+        presetPalettesLabel: "قوالب ألوان جاهزة بضغطة واحدة:",
+        colorPrimaryLabel: "اللون الأساسي (Accent)",
+        colorDarkBgLabel: "خلفية الوضع الليلي",
+        colorLightBgLabel: "خلفية الوضع النهاري",
+        brandFontsHeading: "خطوط الموقع (عربي / إنجليزي)",
+        fontArLabel: "الخط العربي (Arabic Font)",
+        fontEnLabel: "الخط الإنجليزي (English Font)",
+        btnSaveBranding: "حفظ وتطبيق الهوية والألوان والخطوط فوراً",
+        firebaseHeading: "إعدادات الربط مع Firebase",
+        fbEnableSync: "تفعيل المزامنة السحابية",
+        fbPasteSnippetLabel: "لصق سريع: الصق كود firebaseConfig هنا لتعبئة الحقول تلقائياً",
+        fbParseBtn: "استخراج",
+        fbSaveBtn: "حفظ إعدادات Firebase ومزامنة البيانات",
+        fbTestBtn: "اختبار الاتصال الآن",
+        adminSecurityHeading: "تغيير كلمة مرور الأدمن",
+        newPassLabel: "كلمة المرور الجديدة",
+        updatePassBtn: "تحديث كلمة المرور",
+        secretAccessTitle: "طرق الدخول السرية لصفحة الأدمن",
+        secretAccessDesc: "تم إخفاء زر لوحة التحكم تماماً عن الزوار. يمكنك الوصول لهذه الصفحة في أي وقت عبر إحدى الطرق التالية:",
+        addServiceHeading: "إضافة خدمة قانونية جديدة",
+        labelTitleAr: "عنوان الخدمة (بالعربية)",
+        labelTitleEn: "Service Title (English)",
+        labelCategory: "التصنيف",
+        labelIcon: "الأيقونة",
+        labelDescAr: "وصف الخدمة (بالعربية)",
+        labelDescEn: "Service Description (English)",
+        btnPublishService: "نشر الخدمة فوراً",
+        existingServicesHeading: "الخدمات القانونية الحالية على المنصة",
+        addArticleHeading: "نشر مقال قانوني جديد",
+        labelArtTitleAr: "عنوان المقال (عربي)",
+        labelArtTitleEn: "Article Title (English)",
+        labelAuthor: "اسم الكاتب / المستشار",
+        labelArtCat: "التصنيف القانوني",
+        labelCoverImg: "صورة غلاف المقال (اختياري)",
+        labelArtContentAr: "محتوى المقال الكامل (عربي)",
+        labelArtContentEn: "Full Article Content (English)",
+        btnPublishArticle: "نشر المقال في المدونة",
+        existingArticlesHeading: "المقالات المنشورة حالياً",
+        addCourseHeading: "رفع كورس قانوني متكامل",
+        labelCourseTitleAr: "عنوان الكورس (عربي)",
+        labelCourseTitleEn: "Course Title (English)",
+        labelInstructor: "المحاضر",
+        labelDuration: "المدة (ساعات)",
+        labelPrice: "السعر ($)",
+        labelCourseCover: "صورة غلاف الكورس (اختياري)",
+        labelCourseDescAr: "وصف الكورس (عربي)",
+        labelCourseDescEn: "Course Description (English)",
+        curriculumBuilderLabel: "محتوى المنهج والدروس (أضف دروس الكورس)",
+        addLessonBtn: "إضافة درس",
+        btnPublishCourse: "رفع ونشر الكورس الكامل",
+        existingCoursesHeading: "الكورسات المتاحة في الأكاديمية",
+        modalConsultTag: "حجز سريع",
+        modalConsultTitle: "احجز استشارتك القانونية",
+        statusConfirmed: "مؤكد",
+        statusPending: "قيد المراجعة",
+        toastBookingSuccess: "تم استلام طلب الاستشارة بنجاح! سنتواصل معك قريباً.",
+        toastServiceAdded: "تمت إضافة الخدمة القانونية وتحديث الموقع بنجاح.",
+        toastArticleAdded: "تم نشر المقال القانوني بنجاح.",
+        toastCourseAdded: "تم رفع الكورس الكامل وإضافته للأكاديمية.",
+        toastDeleted: "تم الحذف بنجاح."
+      },
+      en: {
+        navHome: "Home",
+        navServices: "Legal Services",
+        navArticles: "Legal Insights",
+        navCourses: "Courses Academy",
+        navConsult: "Book Consultation",
+        backToSiteBtn: "Back to Website",
+        heroBadge: "Pioneering Modern Legal Solutions & Judicial Training",
+        heroTitle1: "Protecting Your Rights With",
+        heroTitle2: "Modern Legal Excellence",
+        heroCtaPrimary: "Book a Legal Consultation",
+        heroCtaSecondary: "Explore Full Courses",
+        statYears: "Years of Experience",
+        statSuccess: "Case Success Rate",
+        statClients: "Consultations & Cases",
+        floatBadge1Title: "Certified Counsel",
+        floatBadge1Sub: "100% Confidentiality",
+        floatBadge2Sub: "Accredited Certificates",
+        servicesTag: "Practice Areas",
+        servicesHeading: "Comprehensive Legal Services for Individuals & Enterprises",
+        servicesSub: "We provide an integrated suite of precision-crafted legal services designed to safeguard your commercial and personal interests.",
+        filterAll: "All Practice Areas",
+        filterCorporate: "Corporate & Investment",
+        filterLitigation: "Litigation & Arbitration",
+        filterRealEstate: "Real Estate & Construction",
+        filterIP: "IP & Technology",
+        requestServiceBtn: "Request Service",
+        articlesTag: "Legal Library & Blog",
+        articlesHeading: "Latest Legal Articles & Regulatory Insights",
+        searchArticlesPlaceholder: "Search legal articles...",
+        readMoreBtn: "Read Full Article",
+        minRead: "min read",
+        coursesTag: "Legal Training Academy",
+        coursesHeading: "Complete Legal Courses & Professional Diplomas",
+        coursesSub: "End-to-end practical legal programs covering contract drafting, international arbitration, and courtroom advocacy taught by senior partners.",
+        lessonsCount: "Complete Lessons",
+        enrollCourseBtn: "View Curriculum & Start",
+        consultTag: "Direct Access to Senior Counsel",
+        consultHeading: "Schedule Your Confidential Legal Consultation",
+        consultDesc: "Select your required legal specialty and preferred appointment slot via online video conference or at our main headquarters.",
+        officeAddress: "Cairo - Nile Administrative Tower, 14th Floor",
+        formName: "Full Name",
+        formPhone: "Phone / WhatsApp Number",
+        formService: "Legal Specialty",
+        formMode: "Consultation Mode",
+        modeOnline: "Online Video Call (Zoom / Meet)",
+        modeOffice: "In-Person Office Visit",
+        formDate: "Preferred Date",
+        formNotes: "Brief Summary of Your Legal Inquiry",
+        formSubmit: "Confirm Consultation Booking",
+        adminLoginTitle: "Private Admin Portal",
+        adminLoginSub: "This workspace is hidden from public visitors. Enter admin password to continue.",
+        adminPassLabel: "Admin Password",
+        adminLoginBtn: "Enter Admin Workspace",
+        adminDashboardTitle: "Platform Admin Workspace",
+        resetDataBtn: "Reset Default",
+        viewSiteBtn: "Preview Public Site",
+        tabOverview: "Overview & Bookings",
+        tabBranding: "Branding, Colors & Fonts",
+        tabFirebase: "Firebase & Security",
+        tabServices: "Services",
+        tabArticles: "Articles",
+        tabCourses: "Courses",
+        kpiServices: "Legal Services",
+        kpiArticles: "Published Articles",
+        kpiCourses: "Full Courses",
+        kpiConsults: "Consultation Requests",
+        recentBookingsTitle: "Recent Incoming Legal Consultation Requests",
+        thClient: "Client",
+        thSpecialty: "Specialty",
+        thDate: "Date & Mode",
+        thStatus: "Status",
+        thAction: "Action",
+        brandIdentityHeading: "Site Name & Text Identity",
+        labelSiteNameAr: "Site Name (Arabic)",
+        labelSiteNameEn: "Site Name (English)",
+        labelSiteSub: "Brand Subtitle",
+        brandImagesHeading: "Logo & Website Images",
+        labelLogoImg: "Website Logo Image",
+        btnUseDefaultIcon: "Use Default Icon",
+        labelHeroImg: "Hero Section Main Image",
+        btnUseDefaultScales: "Use Animated Scales",
+        brandColorsHeading: "Website Colors & Theme",
+        presetPalettesLabel: "One-Click Luxury Presets:",
+        colorPrimaryLabel: "Primary Accent Color",
+        colorDarkBgLabel: "Dark Mode Background",
+        colorLightBgLabel: "Light Mode Background",
+        brandFontsHeading: "Typography & Fonts (AR / EN)",
+        fontArLabel: "Arabic Font Family",
+        fontEnLabel: "English Font Family",
+        btnSaveBranding: "Save & Apply Branding, Colors & Fonts",
+        firebaseHeading: "Firebase Cloud Integration",
+        fbEnableSync: "Enable Cloud Sync",
+        fbPasteSnippetLabel: "Quick Paste: Paste your firebaseConfig object here to auto-fill",
+        fbParseBtn: "Parse",
+        fbSaveBtn: "Save Firebase Config & Sync",
+        fbTestBtn: "Test Connection",
+        adminSecurityHeading: "Change Admin Password",
+        newPassLabel: "New Admin Password",
+        updatePassBtn: "Update Password",
+        secretAccessTitle: "Secret Admin Access Methods",
+        secretAccessDesc: "The admin button is completely hidden from visitors. Access this portal anytime via:",
+        addServiceHeading: "Add New Legal Service",
+        labelTitleAr: "Service Title (Arabic)",
+        labelTitleEn: "Service Title (English)",
+        labelCategory: "Category",
+        labelIcon: "Icon",
+        labelDescAr: "Service Description (Arabic)",
+        labelDescEn: "Service Description (English)",
+        btnPublishService: "Publish Service Now",
+        existingServicesHeading: "Active Legal Services on Platform",
+        addArticleHeading: "Publish New Legal Article",
+        labelArtTitleAr: "Article Title (Arabic)",
+        labelArtTitleEn: "Article Title (English)",
+        labelAuthor: "Author / Senior Counsel",
+        labelArtCat: "Legal Category",
+        labelCoverImg: "Article Cover Image (Optional)",
+        labelArtContentAr: "Full Article Content (Arabic)",
+        labelArtContentEn: "Full Article Content (English)",
+        btnPublishArticle: "Publish Article to Blog",
+        existingArticlesHeading: "Currently Published Articles",
+        addCourseHeading: "Upload Complete Legal Course",
+        labelCourseTitleAr: "Course Title (Arabic)",
+        labelCourseTitleEn: "Course Title (English)",
+        labelInstructor: "Instructor",
+        labelDuration: "Duration (Hours)",
+        labelPrice: "Price ($)",
+        labelCourseCover: "Course Cover Image (Optional)",
+        labelCourseDescAr: "Course Description (Arabic)",
+        labelCourseDescEn: "Course Description (English)",
+        curriculumBuilderLabel: "Course Curriculum & Lessons Builder",
+        addLessonBtn: "Add Lesson",
+        btnPublishCourse: "Upload & Publish Full Course",
+        existingCoursesHeading: "Available Academy Courses",
+        modalConsultTag: "Quick Booking",
+        modalConsultTitle: "Book Your Legal Consultation",
+        statusConfirmed: "Confirmed",
+        statusPending: "Pending",
+        toastBookingSuccess: "Consultation request submitted! Our legal team will contact you shortly.",
+        toastServiceAdded: "New legal service added and synced to the live website.",
+        toastArticleAdded: "Legal article published successfully.",
+        toastCourseAdded: "Full course uploaded and published to the Academy.",
+        toastDeleted: "Item deleted successfully."
+      }
+    };
+
+    // ==================== 2. DEFAULT DATA & SITE SETTINGS ====================
+    const defaultData = {
+      settings: {
+        siteNameAr: "ميزان للمحاماة",
+        siteNameEn: "Mizan Law Firm",
+        siteSub: "MIZAN LEGAL GROUP",
+        logoUrl: "",
+        heroImageUrl: "",
+        customColorsEnabled: false,
+        primaryColor: "#D4AF37",
+        darkBgColor: "#0B1120",
+        lightBgColor: "#F8FAFC",
+        fontAr: "Cairo",
+        fontEn: "Plus Jakarta Sans"
+      },
+      services: [
+        {
+          id: "srv-1",
+          category: "corporate",
+          icon: "fa-building-shield",
+          titleAr: "تأسيس الشركات وحوكمة الاستثمار",
+          titleEn: "Corporate Formation & Governance",
+          descAr: "صياغة عقود التأسيس والأنظمة الأساسية للشركات المساهمة وذات المسؤولية المحدودة، وإتمام إجراءات الاستثمار والتراخيص.",
+          descEn: "Drafting articles of association for LLCs and joint-stock companies, handling investment licensing, and corporate restructuring."
+        },
+        {
+          id: "srv-2",
+          category: "litigation",
+          icon: "fa-gavel",
+          titleAr: "التقاضي والتحكيم التجاري الدولي",
+          titleEn: "Litigation & Commercial Arbitration",
+          descAr: "التمثيل القانوني أمام كافة درجات المحاكم وهيئات التحكيم المحلية والدولية في النزاعات التجارية والمدنية المعقدة.",
+          descEn: "Legal representation before all court tiers and international arbitration tribunals in complex commercial and civil disputes."
+        },
+        {
+          id: "srv-3",
+          category: "corporate",
+          icon: "fa-file-signature",
+          titleAr: "صياغة ومراجعة العقود التجارية",
+          titleEn: "Commercial Contract Drafting",
+          descAr: "إعداد ومراجعة عقود التوريد، الوكالات التجارية، الامتياز التجاري (الفرانشايز)، واتفاقيات الشراكة الاستراتيجية.",
+          descEn: "Preparing and auditing supply agreements, commercial agencies, franchise contracts, and strategic joint ventures."
+        },
+        {
+          id: "srv-4",
+          category: "realestate",
+          icon: "fa-landmark",
+          titleAr: "القانون العقاري والاستثمار العقاري",
+          titleEn: "Real Estate & Construction Law",
+          descAr: "فحص الملكيات العقارية، تسجيل العقود، وتسوية منازعات التطوير العقاري وعقود المقاولات الهندسية (فيديك).",
+          descEn: "Title due diligence, property registration, real estate development structuring, and FIDIC construction disputes."
+        },
+        {
+          id: "srv-5",
+          category: "ip",
+          icon: "fa-lightbulb",
+          titleAr: "الملكية الفكرية وحماية البيانات",
+          titleEn: "Intellectual Property & Data Privacy",
+          descAr: "تسجيل العلامات التجارية وبراءات الاختراع وحقوق المؤلف، وصياغة سياسات الامتثال الرقمي وحماية البيانات.",
+          descEn: "Trademark and patent registration, copyright protection, digital compliance, and data privacy governance."
+        },
+        {
+          id: "srv-6",
+          category: "litigation",
+          icon: "fa-user-shield",
+          titleAr: "القضايا الجنائية الاقتصادية وأمن المعلومات",
+          titleEn: "White-Collar & Cybercrime Defense",
+          descAr: "الدفاع المتخصص في قضايا الأموال العامة، الجرائم الإلكترونية، ومكافحة غسل الأموال والامتثال المصرفي.",
+          descEn: "Specialized defense in financial crimes, cybercrime litigation, anti-money laundering, and banking compliance."
+        }
+      ],
+      articles: [
+        {
+          id: "art-1",
+          date: "2026-11-28",
+          readTime: 6,
+          author: "د. طارق المنصوري",
+          category: "القانون التجاري / Commercial Law",
+          imageUrl: "",
+          titleAr: "الضمانات القانونية للاستثمار الأجنبي في التشريعات العربية الحديثة",
+          titleEn: "Legal Safeguards for Foreign Investment in Modern Arab Legislation",
+          contentAr: "شهدت البيئة التشريعية في المنطقة العربية تطوراً ملحوظاً يهدف إلى جذب رؤوس الأموال الأجنبية وتوفير مظلة حماية قانونية متكاملة للمستثمرين.\n\nتتضمن هذه الضمانات حرية تحويل الأرباح للخارج، الحماية ضد التأميم أو المصادرة الإدارية إلا للمنفعة العامة ومقابل تعويض عادل وفوري، بالإضافة إلى تفعيل آليات التحكيم التجاري الدولي كوسيلة سريعة وفعالة لفض المنازعات الاستثمارية.",
+          contentEn: "The legislative landscape across the Arab region has undergone significant modernization aimed at attracting foreign capital and providing comprehensive legal protection for investors.\n\nKey safeguards include unrestricted repatriation of profits, protection against expropriation without fair and immediate compensation, and streamlined access to international commercial arbitration."
+        },
+        {
+          id: "art-2",
+          date: "2026-11-19",
+          readTime: 5,
+          author: "أ.د. سارة الشافعي",
+          category: "التقنية والذكاء الاصطناعي / Tech & AI Law",
+          imageUrl: "",
+          titleAr: "المسؤولية القانونية عن أخطاء أنظمة الذكاء الاصطناعي وحقوق الملكية الفكرية",
+          titleEn: "Legal Liability for AI Systems & Intellectual Property Rights",
+          contentAr: "مع الانتشار المتسارع لتطبيقات الذكاء الاصطناعي التوليدي في قطاعات الأعمال، يبرز تساؤل قانوني جوهري حول من يتحمل المسؤولية المدنية والجنائية عند وقوع ضرر ناتج عن قرار خوارزمي.\n\nتتجه التشريعات المقارنة إلى تقسيم المسؤولية بين مطور النظام، والمشغل التجاري، والمستخدم النهائي وفقاً لمعيار السيطرة والرقابة البشرية الفعالة.",
+          contentEn: "With the rapid adoption of generative AI across industries, a critical legal question arises regarding civil and criminal liability when algorithmic decisions cause harm.\n\nComparative jurisprudence increasingly apportions liability among system developers, commercial deployers, and end-users based on effective human oversight."
+        },
+        {
+          id: "art-3",
+          date: "2026-11-05",
+          readTime: 7,
+          author: "المستشار كريم عبد الله",
+          category: "صياغة العقود / Contract Law",
+          imageUrl: "",
+          titleAr: "أهم 7 بنود جوهرية تحمي شركتك عند صياغة عقود التوريد والامتياز التجاري",
+          titleEn: "7 Essential Clauses to Protect Your Company in Supply & Franchise Contracts",
+          contentAr: "تُعد الصياغة الوقائية للعقود خط الدفاع الأول لتجنب النزاعات القضائية المكلفة. ومن أهم البنود التي يجب تدقيقها بعناية:\n\n1. بند القوة القاهرة والظروف الطارئة وتحديد نطاقها بدقة.\n2. آلية تسوية المنازعات وتحديد القانون الواجب التطبيق ومقر التحكيم.\n3. الشرط الجزائي والتعويض الاتفاقي المتوازن.",
+          contentEn: "Preventive contract drafting is the first line of defense against costly litigation. Key clauses that require meticulous drafting include:\n\n1. Force Majeure and unforeseen circumstances definitions.\n2. Dispute resolution mechanisms, governing law, and arbitration seat.\n3. Balanced liquidated damages clauses."
+        }
+      ],
+      courses: [
+        {
+          id: "crs-1",
+          instructor: "د. طارق المنصوري",
+          duration: "28h",
+          price: 180,
+          imageUrl: "",
+          levelAr: "مستوى شامل (من البداية للاحتراف)",
+          levelEn: "Comprehensive (Beginner to Pro)",
+          titleAr: "الدبلومة المهنية المتكاملة في صياغة العقود التجارية والدولية",
+          titleEn: "Professional Diploma in Commercial & International Contract Drafting",
+          descAr: "كورس عملي متكامل يؤهلك لصياغة ومراجعة كافة أنواع العقود التجارية باللغتين العربية والإنجليزية مع تطبيقات عملية على نماذج حقيقية.",
+          descEn: "A complete hands-on program training you to draft and audit commercial contracts in Arabic and English with real-world case templates.",
+          lessons: [
+            "المحاضرة 1: الهيكل النموذجي للعقد التجاري والديباجة القانونية / Lecture 1: Contract Anatomy & Preamble",
+            "المحاضرة 2: صياغة الالتزامات المالية والضمانات البنكية / Lecture 2: Financial Obligations & Bank Guarantees",
+            "المحاضرة 3: بنود القوة القاهرة والظروف الطارئة والتحكيم / Lecture 3: Force Majeure & Arbitration Clauses",
+            "المحاضرة 4: ورشة تطبيقية لصياغة عقد شراكة دولي كامل / Lecture 4: Full International JV Drafting Workshop"
+          ]
+        },
+        {
+          id: "crs-2",
+          instructor: "أ.د. سارة الشافعي",
+          duration: "22h",
+          price: 150,
+          imageUrl: "",
+          levelAr: "متوسط إلى متقدم",
+          levelEn: "Intermediate to Advanced",
+          titleAr: "إعداد المحكم التجاري الدولي وإدارة جلسات التحكيم",
+          titleEn: "International Commercial Arbitrator Preparation & Advocacy",
+          descAr: "دراسة معمقة لقواعد التحكيم المؤسسي (ICC - CRCICA) وكيفية كتابة مذكرات الدفاع وإصدار أحكام التحكيم القابلة للتنفيذ.",
+          descEn: "In-depth study of institutional arbitration rules (ICC & CRCICA), drafting memorials, and rendering enforceable arbitral awards.",
+          lessons: [
+            "المحاضرة 1: اتفاق التحكيم وشروط صحته واستقلاليته / Lecture 1: Validity & Separability of Arbitration Agreements",
+            "المحاضرة 2: تشكيل هيئة التحكيم والاختصاص القضائي / Lecture 2: Tribunal Constitution & Jurisdiction",
+            "المحاضرة 3: إدارة جلسات الاستماع وفحص الشهود والخبراء / Lecture 3: Hearing Management & Cross-Examination"
+          ]
+        },
+        {
+          id: "crs-3",
+          instructor: "المستشار كريم عبد الله",
+          duration: "18h",
+          price: 120,
+          imageUrl: "",
+          levelAr: "تأهيل المحامين الجدد",
+          levelEn: "Junior Lawyers Bootcamp",
+          titleAr: "المهارات العملية للمرافعة أمام المحاكم وكتابة المذكرات القضائية",
+          titleEn: "Practical Courtroom Advocacy & Legal Brief Writing",
+          descAr: "دليل عملي شامل لإدارة ملف الدعوى، استخلاص الدفوع الشكلية والموضوعية، وفنون الإقناع والمرافعة الشفوية.",
+          descEn: "A practical guide to case file management, procedural and substantive defenses, and persuasive oral advocacy.",
+          lessons: [
+            "المحاضرة 1: فحص المستندات وبناء استراتيجية الدعوى / Lecture 1: Evidence Audit & Case Strategy",
+            "المحاضرة 2: الدفوع الشكلية ودفوع عدم القبول / Lecture 2: Procedural Defenses & Admissibility",
+            "المحاضرة 3: هندسة المذكرات القانونية والرد على الخصوم / Lecture 3: Structuring Persuasive Legal Briefs"
+          ]
+        }
+      ],
+      consultations: [
+        {
+          id: "con-101",
+          clientName: "أحمد محمود السعيد",
+          clientPhone: "+20 101 234 5678",
+          serviceType: "تأسيس الشركات وحوكمة الاستثمار",
+          consultMode: "Online Video",
+          consultDate: "2026-12-08",
+          notes: "رغبة في تأسيس شركة ذات مسؤولية محدودة بمشاركة مستثمر أجنبي.",
+          status: "Confirmed"
+        },
+        {
+          id: "con-102",
+          clientName: "شركة النور للتطوير العقاري",
+          clientPhone: "+20 112 987 6543",
+          serviceType: "القانون العقاري والاستثمار العقاري",
+          consultMode: "In-Person Office",
+          consultDate: "2026-12-10",
+          notes: "مراجعة عقد مقاولات إنشاء مجمع إداري.",
+          status: "Pending"
+        }
+      ]
+    };
+
+    // ==================== 3. STATE MANAGEMENT ====================
+    let storedData = JSON.parse(localStorage.getItem('mizan_platform_data')) || {};
+    window.appState = {
+      lang: localStorage.getItem('mizan_lang') || 'ar',
+      theme: localStorage.getItem('mizan_theme') || 'dark',
+      adminAuthenticated: sessionStorage.getItem('mizan_admin_auth') === 'true',
+      adminPassword: localStorage.getItem('mizan_admin_pass') || 'admin123',
+      firebaseConfig: JSON.parse(localStorage.getItem('mizan_firebase_config')) || null,
+      activeServiceFilter: 'all',
+      data: {
+        ...defaultData,
+        ...storedData,
+        settings: { ...defaultData.settings, ...(storedData.settings || {}) }
+      }
+    };
+
+    function saveData() {
+      localStorage.setItem('mizan_platform_data', JSON.stringify(window.appState.data));
+      window.applyBrandingAndTheme();
+      window.renderAll();
+      if (window.pushDataToFirebase) {
+        window.pushDataToFirebase();
+      }
+    }
+
+    // ==================== 4. INITIALIZATION & SECRET ADMIN ROUTING ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      applyBrandingAndTheme();
+      applyLanguage();
+      renderAll();
+      initScrollReveal();
+      initCounters();
+
+      // Check if URL has #admin or ?admin=1
+      checkAdminRouteTrigger();
+
+      // Auto-connect Firebase if saved & enabled
+      if (window.appState.firebaseConfig && window.appState.firebaseConfig.enabled && window.initFirebaseCloudSync) {
+        window.initFirebaseCloudSync(window.appState.firebaseConfig, false);
+      }
+    });
+
+    window.addEventListener('hashchange', checkAdminRouteTrigger);
+
+    // Secret Keyboard Shortcut: Ctrl+Shift+A or Cmd+Shift+A
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        openSecretAdminPortal();
+      }
+    });
+
+    // Secret 5-Click Logo Trigger
+    let logoClickCount = 0;
+    let logoClickTimer = null;
+    window.handleLogoClick = function(e) {
+      logoClickCount++;
+      clearTimeout(logoClickTimer);
+      logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1500);
+      if (logoClickCount >= 5) {
+        e.preventDefault();
+        logoClickCount = 0;
+        openSecretAdminPortal();
+      }
+    };
+
+    function checkAdminRouteTrigger() {
+      const hash = window.location.hash.toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      if (hash === '#admin' || params.get('admin') === '1') {
+        openSecretAdminPortal();
+      }
+    }
+
+    window.openSecretAdminPortal = function() {
+      document.getElementById('main-header').classList.add('hidden');
+      document.getElementById('public-view').classList.add('hidden');
+
+      if (window.appState.adminAuthenticated) {
+        document.getElementById('admin-login-gate').classList.add('hidden');
+        document.getElementById('admin-view').classList.remove('hidden');
+        loadBrandingFormValues();
+        loadFirebaseFormValues();
+        renderAdminDashboard();
+      } else {
+        document.getElementById('admin-view').classList.add('hidden');
+        document.getElementById('admin-login-gate').classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.exitAdminPortal = function() {
+      if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      document.getElementById('admin-login-gate').classList.add('hidden');
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('main-header').classList.remove('hidden');
+      document.getElementById('public-view').classList.remove('hidden');
+      renderAll();
+    };
+
+    window.handleAdminLogin = function(e) {
+      e.preventDefault();
+      const inputPass = document.getElementById('admin-login-password').value;
+      const errEl = document.getElementById('admin-login-error');
+      if (inputPass === window.appState.adminPassword) {
+        window.appState.adminAuthenticated = true;
+        sessionStorage.setItem('mizan_admin_auth', 'true');
+        errEl.classList.add('hidden');
+        e.target.reset();
+        openSecretAdminPortal();
+        showToast(window.appState.lang === 'ar' ? 'مرحباً بك في لوحة الإدارة الخاصة' : 'Welcome to the Private Admin Workspace');
+      } else {
+        errEl.textContent = window.appState.lang === 'ar' ? 'كلمة المرور غير صحيحة!' : 'Incorrect admin password!';
+        errEl.classList.remove('hidden');
+      }
+    };
+
+    window.logoutAdmin = function() {
+      window.appState.adminAuthenticated = false;
+      sessionStorage.removeItem('mizan_admin_auth');
+      exitAdminPortal();
+      showToast(window.appState.lang === 'ar' ? 'تم تسجيل الخروج من لوحة الإدارة' : 'Logged out of Admin Workspace');
+    };
+
+    // ==================== 5. APPLY BRANDING, COLORS, FONTS & IMAGES ====================
+    function adjustHexBrightness(hex, percent) {
+      hex = hex.replace(/^#/, '');
+      if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+      let num = parseInt(hex, 16);
+      let r = Math.min(255, Math.max(0, (num >> 16) + percent));
+      let g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + percent));
+      let b = Math.min(255, Math.max(0, (num & 0x0000FF) + percent));
+      return "#" + (0x1000000 + (r << 16) + (g << 8) + b).toString(16).slice(1);
+    }
+
+    window.applyBrandingAndTheme = function() {
+      const s = window.appState.data.settings;
+      const isAr = window.appState.lang === 'ar';
+      const activeName = isAr ? s.siteNameAr : s.siteNameEn;
+
+      // Update Page Title & Header/Footer Brand Names
+      document.getElementById('page-title').textContent = `${s.siteSub} | ${activeName}`;
+      document.getElementById('header-brand-name').textContent = activeName;
+      document.getElementById('header-brand-sub').textContent = s.siteSub;
+      document.getElementById('footer-brand-name').textContent = activeName;
+      document.getElementById('float-badge-2-title').textContent = isAr ? `أكاديمية ${s.siteNameAr}` : `${s.siteNameEn} Academy`;
+
+      // Update Dynamic Hero & Footer descriptions with site name
+      document.getElementById('hero-desc-text').textContent = isAr
+        ? `${s.siteNameAr} تجمع بين الخبرة القضائية العريقة والتقنيات الحديثة لتقديم الاستشارات القانونية الفورية، الترافع في القضايا الكبرى، ونشر المعرفة القانونية عبر مقالات وكورسات احترافية معتمدة.`
+        : `${s.siteNameEn} combines decades of courtroom mastery with modern technology to deliver instant legal consultations, high-stakes representation, insightful articles, and certified full legal courses.`;
+
+      document.getElementById('footer-copy-text').textContent = isAr
+        ? `© 2026 ${s.siteNameAr} للاستشارات القانونية والأكاديمية. جميع الحقوق محفوظة.`
+        : `© 2026 ${s.siteNameEn} & Training Academy. All rights reserved.`;
+
+      // Update Custom Logo or Default Icon
+      const headerLogoBox = document.getElementById('header-logo-box');
+      const footerLogoBox = document.getElementById('footer-logo-box');
+      if (s.logoUrl && s.logoUrl.trim() !== '') {
+        headerLogoBox.innerHTML = `<img src="${s.logoUrl}" alt="Logo" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-scale-balanced text-xl\\'></i>'" />`;
+        footerLogoBox.innerHTML = `<img src="${s.logoUrl}" alt="Logo" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-scale-balanced\\'></i>'" />`;
+      } else {
+        headerLogoBox.innerHTML = `<i class="fa-solid fa-scale-balanced text-xl"></i>`;
+        footerLogoBox.innerHTML = `<i class="fa-solid fa-scale-balanced"></i>`;
+      }
+
+      // Update Custom Hero Image or Default Animated Scales
+      const heroContainer = document.getElementById('hero-visual-container');
+      const activePrimary = s.customColorsEnabled ? (s.primaryColor || '#D4AF37') : '#D4AF37';
+      const activeLight = s.customColorsEnabled ? adjustHexBrightness(activePrimary, 45) : '#F3D98B';
+      const activeDark = s.customColorsEnabled ? adjustHexBrightness(activePrimary, -30) : '#9A7214';
+
+      if (s.heroImageUrl && s.heroImageUrl.trim() !== '') {
+        heroContainer.innerHTML = `<img src="${s.heroImageUrl}" alt="Hero Visual" class="w-full h-full object-cover rounded-2xl shadow-xl" />`;
+      } else {
+        heroContainer.innerHTML = `
+          <svg viewBox="0 0 400 360" class="w-full h-full drop-shadow-2xl">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${activeLight}" />
+                <stop offset="50%" stop-color="${activePrimary}" />
+                <stop offset="100%" stop-color="${activeDark}" />
+              </linearGradient>
+            </defs>
+            <rect x="130" y="310" width="140" height="16" rx="8" fill="url(#goldGrad)" />
+            <rect x="155" y="294" width="90" height="16" rx="6" fill="url(#goldGrad)" opacity="0.85" />
+            <rect x="193" y="75" width="14" height="220" rx="7" fill="url(#goldGrad)" />
+            <circle cx="200" cy="65" r="14" fill="url(#goldGrad)" />
+            <g class="scales-beam">
+              <rect x="75" y="100" width="250" height="10" rx="5" fill="url(#goldGrad)" />
+              <circle cx="200" cy="105" r="11" fill="#0B1120" stroke="${activePrimary}" stroke-width="4" />
+              <line x1="90" y1="108" x2="65" y2="195" stroke="${activePrimary}" stroke-width="2.5" />
+              <line x1="90" y1="108" x2="115" y2="195" stroke="${activePrimary}" stroke-width="2.5" />
+              <path d="M50 195 Q90 225 130 195 Z" fill="url(#goldGrad)" />
+              <line x1="310" y1="108" x2="285" y2="195" stroke="${activePrimary}" stroke-width="2.5" />
+              <line x1="310" y1="108" x2="335" y2="195" stroke="${activePrimary}" stroke-width="2.5" />
+              <path d="M270 195 Q310 225 350 195 Z" fill="url(#goldGrad)" />
+            </g>
+          </svg>
+        `;
+      }
+
+      // Only inject custom color/font CSS if the user explicitly customized them
+      const overrideStyleEl = document.getElementById('custom-theme-overrides');
+      let cssRules = '';
+
+      if (s.customColorsEnabled) {
+        const p = s.primaryColor || '#D4AF37';
+        const pSoft = adjustHexBrightness(p, 22);
+        const pLight = adjustHexBrightness(p, 45);
+        const pDark = adjustHexBrightness(p, -25);
+        const dBg = s.darkBgColor || '#0B1120';
+        const dDeep = adjustHexBrightness(dBg, -10);
+        const dCard = adjustHexBrightness(dBg, 10);
+        const lBg = s.lightBgColor || '#F8FAFC';
+
+        cssRules += `
+          .bg-gold-500 { background-color: ${p} !important; }
+          .bg-gold-400 { background-color: ${pSoft} !important; }
+          .bg-gold-600 { background-color: ${pDark} !important; }
+          .from-gold-500 { --tw-gradient-from: ${p} !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+          .to-gold-600 { --tw-gradient-to: ${pDark} !important; }
+          .text-gold-500, .dark .dark\\:text-gold-400, .text-gold-600, .text-gold-400, .text-gold-300 { color: ${p} !important; }
+          .border-gold-500, .hover\\:border-gold-500:hover, .dark .dark\\:hover\\:border-gold-500:hover { border-color: ${p} !important; }
+          .border-gold-500\\/20, .border-gold-500\\/25, .border-gold-500\\/30, .border-gold-500\\/40 { border-color: ${p}4D !important; }
+          .bg-gold-500\\/10, .bg-gold-500\\/15, .bg-gold-500\\/20 { background-color: ${p}22 !important; }
+          .text-gold-gradient {
+            background: linear-gradient(135deg, ${pLight} 0%, ${p} 50%, ${pDark} 100%) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+          }
+          .dark body, .dark .dark\\:bg-navy-900 { background-color: ${dBg} !important; }
+          .dark .dark\\:bg-navy-950, .dark .dark\\:bg-navy-950\\/60, .bg-navy-950, .bg-navy-950\\/90 { background-color: ${dDeep} !important; }
+          .dark .dark\\:bg-navy-800, .dark .dark\\:bg-navy-800\\/80, .dark .dark\\:bg-navy-800\\/90, .bg-navy-800 { background-color: ${dCard} !important; }
+          body.bg-alabaster { background-color: ${lBg} !important; }
+          ::-webkit-scrollbar-thumb { background: ${p} !important; }
+        `;
+      }
+
+      if (s.fontAr && s.fontAr !== 'Cairo') {
+        cssRules += `html[dir="rtl"] body { font-family: '${s.fontAr}', sans-serif !important; }`;
+      }
+      if (s.fontEn && s.fontEn !== 'Plus Jakarta Sans') {
+        cssRules += `
+          html[dir="ltr"] body { font-family: '${s.fontEn}', sans-serif !important; }
+          html[dir="ltr"] .font-heading { font-family: '${s.fontEn}', serif !important; }
+        `;
+      }
+
+      overrideStyleEl.textContent = cssRules;
+    };
+
+    // ==================== 6. BRANDING & FIREBASE ADMIN HANDLERS ====================
+    function loadBrandingFormValues() {
+      const s = window.appState.data.settings;
+      document.getElementById('set-name-ar').value = s.siteNameAr || '';
+      document.getElementById('set-name-en').value = s.siteNameEn || '';
+      document.getElementById('set-sub').value = s.siteSub || '';
+      document.getElementById('set-logo-url').value = s.logoUrl || '';
+      document.getElementById('set-hero-url').value = s.heroImageUrl || '';
+      document.getElementById('set-color-primary').value = s.primaryColor || '#D4AF37';
+      document.getElementById('set-color-dark').value = s.darkBgColor || '#0B1120';
+      document.getElementById('set-color-light').value = s.lightBgColor || '#F8FAFC';
+      document.getElementById('set-font-ar').value = s.fontAr || 'Cairo';
+      document.getElementById('set-font-en').value = s.fontEn || 'Plus Jakarta Sans';
+      updateBrandingPreviews();
+    }
+
+    window.updateBrandingPreviews = function() {
+      const logoVal = document.getElementById('set-logo-url').value.trim();
+      const logoPrev = document.getElementById('preview-logo-img');
+      if (logoVal) {
+        logoPrev.src = logoVal;
+        logoPrev.classList.remove('hidden');
+      } else {
+        logoPrev.classList.add('hidden');
+      }
+
+      const heroVal = document.getElementById('set-hero-url').value.trim();
+      const heroPrev = document.getElementById('preview-hero-img');
+      if (heroVal) {
+        heroPrev.src = heroVal;
+        heroPrev.classList.remove('hidden');
+      } else {
+        heroPrev.classList.add('hidden');
+      }
+    };
+
+    window.clearCustomImage = function(inputId) {
+      document.getElementById(inputId).value = '';
+      updateBrandingPreviews();
+    };
+
+    window.handleImageUpload = function(e, targetInputId) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        // Compress image slightly via canvas so localStorage & Firestore stay fast
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 900;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/webp', 0.85);
+          document.getElementById(targetInputId).value = dataUrl;
+          updateBrandingPreviews();
+          showToast(window.appState.lang === 'ar' ? 'تم رفع الصورة بنجاح' : 'Image uploaded successfully');
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.applyColorPreset = function(primary, darkBg, lightBg) {
+      document.getElementById('set-color-primary').value = primary;
+      document.getElementById('set-color-dark').value = darkBg;
+      document.getElementById('set-color-light').value = lightBg;
+      livePreviewThemeColors();
+    };
+
+    window.resetOriginalColors = function() {
+      document.getElementById('set-color-primary').value = '#D4AF37';
+      document.getElementById('set-color-dark').value = '#0B1120';
+      document.getElementById('set-color-light').value = '#F8FAFC';
+      window.appState.data.settings.customColorsEnabled = false;
+      window.appState.data.settings.primaryColor = '#D4AF37';
+      window.appState.data.settings.darkBgColor = '#0B1120';
+      window.appState.data.settings.lightBgColor = '#F8FAFC';
+      window.applyBrandingAndTheme();
+      showToast(window.appState.lang === 'ar' ? 'تمت استعادة الألوان الافتراضية الأصلية' : 'Original default colors restored');
+    };
+
+    window.livePreviewThemeColors = function() {
+      window.appState.data.settings.customColorsEnabled = true;
+      window.appState.data.settings.primaryColor = document.getElementById('set-color-primary').value;
+      window.appState.data.settings.darkBgColor = document.getElementById('set-color-dark').value;
+      window.appState.data.settings.lightBgColor = document.getElementById('set-color-light').value;
+      window.applyBrandingAndTheme();
+    };
+
+    window.livePreviewFonts = function() {
+      window.appState.data.settings.fontAr = document.getElementById('set-font-ar').value;
+      window.appState.data.settings.fontEn = document.getElementById('set-font-en').value;
+      window.applyBrandingAndTheme();
+    };
+
+    window.handleSaveBranding = function(e) {
+      e.preventDefault();
+      const prevSettings = window.appState.data.settings;
+      const newPrimary = document.getElementById('set-color-primary').value;
+      const newDark = document.getElementById('set-color-dark').value;
+      const newLight = document.getElementById('set-color-light').value;
+
+      const isCustomColor = prevSettings.customColorsEnabled ||
+        newPrimary.toUpperCase() !== '#D4AF37' ||
+        newDark.toUpperCase() !== '#0B1120' ||
+        newLight.toUpperCase() !== '#F8FAFC';
+
+      window.appState.data.settings = {
+        siteNameAr: document.getElementById('set-name-ar').value.trim(),
+        siteNameEn: document.getElementById('set-name-en').value.trim(),
+        siteSub: document.getElementById('set-sub').value.trim(),
+        logoUrl: document.getElementById('set-logo-url').value.trim(),
+        heroImageUrl: document.getElementById('set-hero-url').value.trim(),
+        customColorsEnabled: isCustomColor,
+        primaryColor: newPrimary,
+        darkBgColor: newDark,
+        lightBgColor: newLight,
+        fontAr: document.getElementById('set-font-ar').value,
+        fontEn: document.getElementById('set-font-en').value
+      };
+      saveData();
+      showToast(window.appState.lang === 'ar' ? 'تم حفظ وتطبيق الإعدادات بنجاح!' : 'Settings saved and applied!');
+    };
+
+    window.livePreviewFonts = function() {
+      window.appState.data.settings.fontAr = document.getElementById('set-font-ar').value;
+      window.appState.data.settings.fontEn = document.getElementById('set-font-en').value;
+      window.applyBrandingAndTheme();
+    };
+
+    window.handleSaveBranding = function(e) {
+      e.preventDefault();
+      window.appState.data.settings = {
+        siteNameAr: document.getElementById('set-name-ar').value.trim(),
+        siteNameEn: document.getElementById('set-name-en').value.trim(),
+        siteSub: document.getElementById('set-sub').value.trim(),
+        logoUrl: document.getElementById('set-logo-url').value.trim(),
+        heroImageUrl: document.getElementById('set-hero-url').value.trim(),
+        primaryColor: document.getElementById('set-color-primary').value,
+        darkBgColor: document.getElementById('set-color-dark').value,
+        lightBgColor: document.getElementById('set-color-light').value,
+        fontAr: document.getElementById('set-font-ar').value,
+        fontEn: document.getElementById('set-font-en').value
+      };
+      saveData();
+      showToast(window.appState.lang === 'ar' ? 'تم حفظ وتطبيق هوية الموقع والألوان والخطوط بنجاح!' : 'Site branding, colors & fonts saved and applied!');
+    };
+
+    // Firebase Settings Handlers
+    function loadFirebaseFormValues() {
+      const cfg = window.appState.firebaseConfig || {};
+      document.getElementById('fb-enabled').checked = !!cfg.enabled;
+      document.getElementById('fb-apiKey').value = cfg.apiKey || '';
+      document.getElementById('fb-authDomain').value = cfg.authDomain || '';
+      document.getElementById('fb-projectId').value = cfg.projectId || '';
+      document.getElementById('fb-storageBucket').value = cfg.storageBucket || '';
+      document.getElementById('fb-messagingSenderId').value = cfg.messagingSenderId || '';
+      document.getElementById('fb-appId').value = cfg.appId || '';
+      document.getElementById('fb-databaseURL').value = cfg.databaseURL || '';
+    }
+
+    window.parseFirebaseSnippet = function() {
+      const raw = document.getElementById('fb-raw-snippet').value;
+      const keys = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'databaseURL'];
+      let found = 0;
+      keys.forEach(k => {
+        const regex = new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`);
+        const match = raw.match(regex);
+        if (match && match[1]) {
+          document.getElementById(`fb-${k}`).value = match[1].trim();
+          found++;
+        }
+      });
+      if (found > 0) {
+        document.getElementById('fb-enabled').checked = true;
+        showToast(window.appState.lang === 'ar' ? `تم استخراج ${found} حقول بنجاح!` : `Extracted ${found} Firebase fields!`);
+      } else {
+        showToast(window.appState.lang === 'ar' ? 'لم يتم العثور على مفاتيح صالحة في النص الملصق' : 'No valid keys found in pasted snippet');
+      }
+    };
+
+    window.handleSaveFirebase = async function(e) {
+      e.preventDefault();
+      const cfg = {
+        enabled: document.getElementById('fb-enabled').checked,
+        apiKey: document.getElementById('fb-apiKey').value.trim(),
+        authDomain: document.getElementById('fb-authDomain').value.trim(),
+        projectId: document.getElementById('fb-projectId').value.trim(),
+        storageBucket: document.getElementById('fb-storageBucket').value.trim(),
+        messagingSenderId: document.getElementById('fb-messagingSenderId').value.trim(),
+        appId: document.getElementById('fb-appId').value.trim(),
+        databaseURL: document.getElementById('fb-databaseURL').value.trim()
+      };
+      window.appState.firebaseConfig = cfg;
+      localStorage.setItem('mizan_firebase_config', JSON.stringify(cfg));
+
+      if (cfg.enabled && window.initFirebaseCloudSync) {
+        await window.initFirebaseCloudSync(cfg, true);
+      } else {
+        showToast(window.appState.lang === 'ar' ? 'تم حفظ إعدادات Firebase محلياً' : 'Firebase settings saved locally');
+      }
+    };
+
+    window.syncToFirebaseNow = async function(showFeedback) {
+      const cfg = window.appState.firebaseConfig;
+      if (!cfg || !cfg.apiKey) {
+        showToast(window.appState.lang === 'ar' ? 'يرجى إدخال وحفظ مفاتيح Firebase أولاً' : 'Please enter and save Firebase keys first');
+        return;
+      }
+      if (window.initFirebaseCloudSync) {
+        await window.initFirebaseCloudSync(cfg, showFeedback);
+      }
+    };
+
+    window.handleChangeAdminPassword = function(e) {
+      e.preventDefault();
+      const newPass = document.getElementById('new-admin-pass').value.trim();
+      if (newPass.length < 4) return;
+      window.appState.adminPassword = newPass;
+      localStorage.setItem('mizan_admin_pass', newPass);
+      e.target.reset();
+      showToast(window.appState.lang === 'ar' ? 'تم تحديث كلمة مرور الأدمن بنجاح!' : 'Admin password updated successfully!');
+    };
+
+    // ==================== 7. THEME & LANGUAGE TOGGLES ====================
+    window.toggleTheme = function() {
+      window.appState.theme = window.appState.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('mizan_theme', window.appState.theme);
+      applyTheme();
+    };
+
+    function applyTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      if (window.appState.theme === 'dark') {
+        html.classList.add('dark');
+        if (icon) icon.className = 'fa-solid fa-sun text-base';
+      } else {
+        html.classList.remove('dark');
+        if (icon) icon.className = 'fa-solid fa-moon text-base';
+      }
+    }
+
+    window.toggleLanguage = function() {
+      window.appState.lang = window.appState.lang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('mizan_lang', window.appState.lang);
+      applyLanguage();
+      applyBrandingAndTheme();
+      renderAll();
+    };
+
+    function applyLanguage() {
+      const html = document.documentElement;
+      const isAr = window.appState.lang === 'ar';
+      html.setAttribute('lang', window.appState.lang);
+      html.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+      const langLabel = document.getElementById('lang-label');
+      const adminLangLabel = document.getElementById('admin-lang-label');
+      if (langLabel) langLabel.textContent = isAr ? 'EN' : 'عربي';
+      if (adminLangLabel) adminLangLabel.textContent = isAr ? 'EN' : 'عربي';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[window.appState.lang][key]) {
+          el.textContent = i18n[window.appState.lang][key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (i18n[window.appState.lang][key]) {
+          el.placeholder = i18n[window.appState.lang][key];
+        }
+      });
+    }
+
+    window.toggleMobileMenu = function() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    };
+
+    // ==================== 8. RENDER PUBLIC SECTIONS ====================
+    window.renderAll = function() {
+      renderServiceFilters();
+      renderServices();
+      renderArticles();
+      renderCourses();
+      populateServiceDropdowns();
+      if (!document.getElementById('admin-view').classList.contains('hidden')) {
+        renderAdminDashboard();
+      }
+    };
+
+    function renderServiceFilters() {
+      const filters = [
+        { id: 'all', label: i18n[window.appState.lang].filterAll },
+        { id: 'corporate', label: i18n[window.appState.lang].filterCorporate },
+        { id: 'litigation', label: i18n[window.appState.lang].filterLitigation },
+        { id: 'realestate', label: i18n[window.appState.lang].filterRealEstate },
+        { id: 'ip', label: i18n[window.appState.lang].filterIP }
+      ];
+
+      const container = document.getElementById('service-filters');
+      container.innerHTML = filters.map(f => {
+        const active = window.appState.activeServiceFilter === f.id;
+        return `
+          <button onclick="setServiceFilter('${f.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+            active 
+              ? 'bg-gold-500 text-navy-950 shadow-md shadow-gold-500/20' 
+              : 'bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:border-gold-500 border border-transparent'
+          }">
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.setServiceFilter = function(cat) {
+      window.appState.activeServiceFilter = cat;
+      renderServiceFilters();
+      renderServices();
+    };
+
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      const isAr = window.appState.lang === 'ar';
+      const filtered = window.appState.activeServiceFilter === 'all'
+        ? window.appState.data.services
+        : window.appState.data.services.filter(s => s.category === window.appState.activeServiceFilter);
+
+      grid.innerHTML = filtered.map(srv => `
+        <div class="luxury-card rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-7 flex flex-col justify-between group">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-gold-500/15 text-gold-600 dark:text-gold-400 flex items-center justify-center text-2xl mb-6 group-hover:bg-gold-500 group-hover:text-navy-950 transition-all">
+              <i class="fa-solid ${srv.icon}"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-3 group-hover:text-gold-600 dark:group-hover:text-gold-400 transition-colors">
+              ${isAr ? srv.titleAr : srv.titleEn}
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              ${isAr ? srv.descAr : srv.descEn}
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+            <button onclick="openConsultationModal('${isAr ? srv.titleAr : srv.titleEn}')" class="text-xs font-extrabold text-gold-600 dark:text-gold-400 hover:underline flex items-center gap-1.5">
+              <span>${i18n[window.appState.lang].requestServiceBtn}</span>
+              <i class="fa-solid ${isAr ? 'fa-arrow-left' : 'fa-arrow-right'}"></i>
+            </button>
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">${srv.category}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.renderArticles = function() {
+      const grid = document.getElementById('articles-grid');
+      const isAr = window.appState.lang === 'ar';
+      const query = (document.getElementById('article-search')?.value || '').toLowerCase();
+
+      const filtered = window.appState.data.articles.filter(art => {
+        const title = (isAr ? art.titleAr : art.titleEn).toLowerCase();
+        const content = (isAr ? art.contentAr : art.contentEn).toLowerCase();
+        return title.includes(query) || content.includes(query);
+      });
+
+      grid.innerHTML = filtered.map(art => `
+        <article class="luxury-card rounded-2xl bg-white dark:bg-navy-800/90 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-40 bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900 p-6 flex flex-col justify-between relative overflow-hidden border-b border-gold-500/20">
+              ${art.imageUrl ? `<img src="${art.imageUrl}" alt="Article Cover" class="absolute inset-0 w-full h-full object-cover opacity-40" />` : `<i class="fa-solid fa-scale-balanced absolute -bottom-4 -end-4 text-7xl text-gold-500/10"></i>`}
+              <span class="relative z-10 self-start px-3 py-1 rounded-full bg-navy-950/75 backdrop-blur-sm text-gold-300 text-[11px] font-bold border border-gold-500/30">
+                ${art.category}
+              </span>
+              <div class="relative z-10 flex items-center gap-3 text-xs text-slate-200">
+                <span><i class="fa-regular fa-calendar me-1 text-gold-400"></i> ${art.date}</span>
+                <span>•</span>
+                <span><i class="fa-regular fa-clock me-1 text-gold-400"></i> ${art.readTime} ${i18n[window.appState.lang].minRead}</span>
+              </div>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white leading-snug mb-3 line-clamp-2">
+                ${isAr ? art.titleAr : art.titleEn}
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">
+                ${isAr ? art.contentAr : art.contentEn}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-3 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-300">
+              <i class="fa-solid fa-user-tie text-gold-500 me-1.5"></i>${art.author}
+            </span>
+            <button onclick="openArticleModal('${art.id}')" class="text-xs font-extrabold text-gold-600 dark:text-gold-400 hover:underline flex items-center gap-1">
+              <span>${i18n[window.appState.lang].readMoreBtn}</span>
+              <i class="fa-solid ${isAr ? 'fa-chevron-left' : 'fa-chevron-right'} text-[10px]"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    };
+
+    function renderCourses() {
+      const grid = document.getElementById('courses-grid');
+      const isAr = window.appState.lang === 'ar';
+
+      grid.innerHTML = window.appState.data.courses.map(crs => `
+        <div class="luxury-card rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="p-6 bg-gradient-to-r from-navy-900 to-navy-800 text-white relative border-b border-gold-500/25 overflow-hidden">
+              ${crs.imageUrl ? `<img src="${crs.imageUrl}" alt="Course Cover" class="absolute inset-0 w-full h-full object-cover opacity-35" />` : ''}
+              <div class="relative z-10 flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-extrabold">
+                  $${crs.price}
+                </span>
+                <span class="text-xs text-gold-300 font-semibold bg-navy-950/60 px-2.5 py-1 rounded-lg">
+                  <i class="fa-regular fa-clock me-1"></i> ${crs.duration}
+                </span>
+              </div>
+              <h3 class="relative z-10 text-lg font-extrabold leading-snug">
+                ${isAr ? crs.titleAr : crs.titleEn}
+              </h3>
+              <p class="relative z-10 text-xs text-slate-200 mt-2">
+                <i class="fa-solid fa-chalkboard-user text-gold-400 me-1.5"></i> ${crs.instructor}
+              </p>
+            </div>
+
+            <div class="p-6 space-y-4">
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                ${isAr ? crs.descAr : crs.descEn}
+              </p>
+
+              <div class="space-y-2 pt-2">
+                <div class="text-xs font-bold text-slate-900 dark:text-slate-200 flex items-center justify-between">
+                  <span>${crs.lessons.length} ${i18n[window.appState.lang].lessonsCount}</span>
+                  <span class="text-gold-600 dark:text-gold-400 text-[11px]">${isAr ? (crs.levelAr || 'شهادة معتمدة') : (crs.levelEn || 'Certified')}</span>
+                </div>
+                <div class="space-y-1.5">
+                  ${crs.lessons.slice(0, 2).map(lesson => `
+                    <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2 truncate">
+                      <i class="fa-solid fa-circle-play text-gold-500 text-[11px]"></i>
+                      <span class="truncate">${lesson}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 pt-0">
+            <button onclick="openCourseModal('${crs.id}')" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-gold-500 text-white dark:text-navy-950 font-extrabold text-xs sm:text-sm hover:opacity-95 transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-play-circle"></i>
+              <span>${i18n[window.appState.lang].enrollCourseBtn}</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function populateServiceDropdowns() {
+      const isAr = window.appState.lang === 'ar';
+      const options = window.appState.data.services.map(s => {
+        const title = isAr ? s.titleAr : s.titleEn;
+        return `<option value="${title}">${title}</option>`;
+      }).join('');
+
+      const inlineSel = document.getElementById('inline-service-select');
+      const modalSel = document.getElementById('modal-service-select');
+      if (inlineSel) inlineSel.innerHTML = options;
+      if (modalSel) modalSel.innerHTML = options;
+    }
+
+    // ==================== 9. MODALS & BOOKING LOGIC ====================
+    window.openArticleModal = function(id) {
+      const art = window.appState.data.articles.find(a => a.id === id);
+      if (!art) return;
+      const isAr = window.appState.lang === 'ar';
+      const content = (isAr ? art.contentAr : art.contentEn).split('\n').map(p => `<p class="mb-4">${p}</p>`).join('');
+
+      document.getElementById('article-modal-body').innerHTML = `
+        ${art.imageUrl ? `<img src="${art.imageUrl}" alt="Cover" class="w-full h-56 object-cover rounded-2xl mb-5 border border-slate-200 dark:border-slate-800" />` : ''}
+        <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-bold">${art.category}</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-heading mt-4 text-slate-900 dark:text-white leading-snug">
+          ${isAr ? art.titleAr : art.titleEn}
+        </h2>
+        <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400 mt-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+          <span><i class="fa-solid fa-user-tie text-gold-500 me-1.5"></i> ${art.author}</span>
+          <span><i class="fa-regular fa-calendar text-gold-500 me-1.5"></i> ${art.date}</span>
+          <span><i class="fa-regular fa-clock text-gold-500 me-1.5"></i> ${art.readTime} ${i18n[window.appState.lang].minRead}</span>
+        </div>
+        <div class="mt-6 text-slate-700 dark:text-slate-300 leading-loose text-base">
+          ${content}
+        </div>
+      `;
+      showModal('article-modal');
+    };
+
+    window.openCourseModal = function(id) {
+      const crs = window.appState.data.courses.find(c => c.id === id);
+      if (!crs) return;
+      const isAr = window.appState.lang === 'ar';
+
+      document.getElementById('course-modal-body').innerHTML = `
+        <div class="grid md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-7 space-y-4">
+            <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-bold">
+              ${isAr ? 'كورس تدريبي متكامل' : 'Full Certified Course'}
+            </span>
+            <h2 class="text-2xl font-extrabold font-heading text-slate-900 dark:text-white">
+              ${isAr ? crs.titleAr : crs.titleEn}
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              ${isAr ? crs.descAr : crs.descEn}
+            </p>
+            
+            <div class="rounded-2xl bg-navy-950 border border-gold-500/30 p-5 text-white space-y-3">
+              <div class="flex items-center justify-between text-xs text-gold-400">
+                <span><i class="fa-solid fa-circle-play me-1.5"></i> <span id="active-lesson-title">${crs.lessons[0]}</span></span>
+                <span>HD 1080p</span>
+              </div>
+              <div class="aspect-video rounded-xl bg-gradient-to-br from-navy-800 to-slate-900 flex flex-col items-center justify-center border border-slate-800 relative overflow-hidden">
+                ${crs.imageUrl ? `<img src="${crs.imageUrl}" class="absolute inset-0 w-full h-full object-cover opacity-30" />` : ''}
+                <button onclick="showToast('${isAr ? 'جاري تشغيل المحاضرة التفاعلية...' : 'Playing interactive lecture...'}')" class="relative z-10 w-16 h-16 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <span class="relative z-10 text-xs text-slate-300 mt-3">${isAr ? 'اضغط لمعاينة الدرس المجاني' : 'Click to preview free lesson'}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 bg-slate-50 dark:bg-navy-950 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+              <span class="text-sm font-bold">${isAr ? 'منهج الكورس الكامل' : 'Full Syllabus'}</span>
+              <span class="text-lg font-extrabold text-gold-600 dark:text-gold-400">$${crs.price}</span>
+            </div>
+            <div class="space-y-2 max-h-60 overflow-y-auto">
+              ${crs.lessons.map((l, idx) => `
+                <button onclick="document.getElementById('active-lesson-title').textContent = '${l.replace(/'/g, "\\'")}'" class="w-full text-start p-2.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-gold-500 text-xs flex items-center gap-2.5 transition-colors">
+                  <span class="w-6 h-6 rounded-lg bg-gold-500/15 text-gold-600 dark:text-gold-400 flex items-center justify-center font-bold shrink-0">${idx + 1}</span>
+                  <span class="line-clamp-2">${l}</span>
+                </button>
+              `).join('')}
+            </div>
+            <button onclick="closeModal('course-modal'); showToast('${isAr ? 'تم تسجيل طلب التحاقك بالكورس بنجاح!' : 'Successfully enrolled in the course!'}')" class="w-full py-3 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-sm hover:opacity-95 transition-all">
+              ${isAr ? 'اشترك في الكورس الكامل الآن' : 'Enroll in Full Course Now'}
+            </button>
+          </div>
+        </div>
+      `;
+      showModal('course-modal');
+    };
+
+    window.openConsultationModal = function(preselectedService = null) {
+      populateServiceDropdowns();
+      if (preselectedService) {
+        const sel = document.getElementById('modal-service-select');
+        if (sel) sel.value = preselectedService;
+      }
+      showModal('consult-modal');
+    };
+
+    function showModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    window.closeModal = function(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.handleConsultationSubmit = function(e, source) {
+      e.preventDefault();
+      const form = e.target;
+      const formData = new FormData(form);
+
+      const newBooking = {
+        id: 'con-' + Date.now(),
+        clientName: formData.get('clientName'),
+        clientPhone: formData.get('clientPhone'),
+        serviceType: formData.get('serviceType'),
+        consultMode: formData.get('consultMode'),
+        consultDate: formData.get('consultDate'),
+        notes: formData.get('notes'),
+        status: 'Pending'
+      };
+
+      window.appState.data.consultations.unshift(newBooking);
+      saveData();
+      form.reset();
+
+      if (source === 'modal') {
+        closeModal('consult-modal');
+      }
+      showToast(i18n[window.appState.lang].toastBookingSuccess);
+    };
+
+    // ==================== 10. ADMIN DASHBOARD TABS & CRUD ====================
+    window.switchAdminTab = function(tabName) {
+      document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all';
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-navy-950 transition-all';
+
+      if (tabName === 'branding') loadBrandingFormValues();
+      if (tabName === 'firebase') loadFirebaseFormValues();
+    };
+
+    function renderAdminDashboard() {
+      const isAr = window.appState.lang === 'ar';
+
+      document.getElementById('kpi-services-count').textContent = window.appState.data.services.length;
+      document.getElementById('kpi-articles-count').textContent = window.appState.data.articles.length;
+      document.getElementById('kpi-courses-count').textContent = window.appState.data.courses.length;
+      document.getElementById('kpi-consults-count').textContent = window.appState.data.consultations.length;
+
+      const tbody = document.getElementById('admin-consultations-tbody');
+      tbody.innerHTML = window.appState.data.consultations.map(con => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-navy-800/50">
+          <td class="p-4">
+            <div class="font-bold text-slate-900 dark:text-white">${con.clientName}</div>
+            <div class="text-xs text-slate-500" dir="ltr">${con.clientPhone}</div>
+          </td>
+          <td class="p-4">
+            <div class="font-semibold text-xs">${con.serviceType}</div>
+            <div class="text-[11px] text-slate-400 max-w-xs truncate">${con.notes}</div>
+          </td>
+          <td class="p-4 text-xs">
+            <div class="font-bold">${con.consultDate}</div>
+            <div class="text-gold-600 dark:text-gold-400">${con.consultMode}</div>
+          </td>
+          <td class="p-4">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${
+              con.status === 'Confirmed' 
+                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' 
+                : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+            }">
+              ${con.status === 'Confirmed' ? i18n[window.appState.lang].statusConfirmed : i18n[window.appState.lang].statusPending}
+            </span>
+          </td>
+          <td class="p-4">
+            <button onclick="toggleConsultationStatus('${con.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 hover:bg-gold-500 hover:text-navy-950 text-xs font-bold transition-colors">
+              <i class="fa-solid fa-check"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('admin-services-list').innerHTML = window.appState.data.services.map(srv => `
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-gold-500/15 text-gold-500 flex items-center justify-center"><i class="fa-solid ${srv.icon}"></i></div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white">${isAr ? srv.titleAr : srv.titleEn}</h4>
+              <p class="text-xs text-slate-500 line-clamp-1">${isAr ? srv.descAr : srv.descEn}</p>
+            </div>
+          </div>
+          <button onclick="deleteItem('services', '${srv.id}')" class="w-9 h-9 rounded-lg text-red-500 hover:bg-red-500/10 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-articles-list').innerHTML = window.appState.data.articles.map(art => `
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-bold text-gold-500">${art.date} • ${art.author}</span>
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">${isAr ? art.titleAr : art.titleEn}</h4>
+          </div>
+          <button onclick="deleteItem('articles', '${art.id}')" class="w-9 h-9 rounded-lg text-red-500 hover:bg-red-500/10 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('admin-courses-list').innerHTML = window.appState.data.courses.map(crs => `
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-bold text-gold-500">$${crs.price} • ${crs.duration} • ${crs.lessons.length} Lessons</span>
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">${isAr ? crs.titleAr : crs.titleEn}</h4>
+          </div>
+          <button onclick="deleteItem('courses', '${crs.id}')" class="w-9 h-9 rounded-lg text-red-500 hover:bg-red-500/10 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    window.handleAddService = function(e) {
+      e.preventDefault();
+      const newService = {
+        id: 'srv-' + Date.now(),
+        titleAr: document.getElementById('srv-title-ar').value,
+        titleEn: document.getElementById('srv-title-en').value,
+        category: document.getElementById('srv-category').value,
+        icon: document.getElementById('srv-icon').value,
+        descAr: document.getElementById('srv-desc-ar').value,
+        descEn: document.getElementById('srv-desc-en').value
+      };
+      window.appState.data.services.unshift(newService);
+      saveData();
+      e.target.reset();
+      showToast(i18n[window.appState.lang].toastServiceAdded);
+    };
+
+    window.handleAddArticle = function(e) {
+      e.preventDefault();
+      const contentAr = document.getElementById('art-content-ar').value;
+      const newArticle = {
+        id: 'art-' + Date.now(),
+        date: new Date().toISOString().split('T')[0],
+        readTime: Math.max(3, Math.ceil(contentAr.split(' ').length / 120)),
+        author: document.getElementById('art-author').value,
+        category: document.getElementById('art-category').value,
+        imageUrl: document.getElementById('art-image-url').value.trim(),
+        titleAr: document.getElementById('art-title-ar').value,
+        titleEn: document.getElementById('art-title-en').value,
+        contentAr: contentAr,
+        contentEn: document.getElementById('art-content-en').value
+      };
+      window.appState.data.articles.unshift(newArticle);
+      saveData();
+      e.target.reset();
+      showToast(i18n[window.appState.lang].toastArticleAdded);
+    };
+
+    window.addLessonInputRow = function() {
+      const container = document.getElementById('course-lessons-inputs');
+      const count = container.querySelectorAll('.lesson-input').length + 1;
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.required = true;
+      input.className = 'lesson-input w-full px-3 py-2 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs';
+      input.placeholder = `الدرس ${count} / Lesson ${count}`;
+      container.appendChild(input);
+    };
+
+    window.handleAddCourse = function(e) {
+      e.preventDefault();
+      const lessons = Array.from(document.querySelectorAll('.lesson-input'))
+        .map(inp => inp.value.trim())
+        .filter(Boolean);
+
+      const newCourse = {
+        id: 'crs-' + Date.now(),
+        titleAr: document.getElementById('crs-title-ar').value,
+        titleEn: document.getElementById('crs-title-en').value,
+        instructor: document.getElementById('crs-instructor').value,
+        duration: document.getElementById('crs-duration').value,
+        price: Number(document.getElementById('crs-price').value),
+        imageUrl: document.getElementById('crs-image-url').value.trim(),
+        descAr: document.getElementById('crs-desc-ar').value,
+        descEn: document.getElementById('crs-desc-en').value,
+        levelAr: 'كورس كامل معتمد',
+        levelEn: 'Complete Certified Course',
+        lessons: lessons
+      };
+
+      window.appState.data.courses.unshift(newCourse);
+      saveData();
+      e.target.reset();
+      showToast(i18n[window.appState.lang].toastCourseAdded);
+    };
+
+    window.deleteItem = function(collection, id) {
+      window.appState.data[collection] = window.appState.data[collection].filter(item => item.id !== id);
+      saveData();
+      showToast(i18n[window.appState.lang].toastDeleted);
+    };
+
+    window.toggleConsultationStatus = function(id) {
+      const item = window.appState.data.consultations.find(c => c.id === id);
+      if (item) {
+        item.status = item.status === 'Confirmed' ? 'Pending' : 'Confirmed';
+        saveData();
+      }
+    };
+
+    window.resetDemoData = function() {
+      localStorage.removeItem('mizan_platform_data');
+      window.appState.data = JSON.parse(JSON.stringify(defaultData));
+      saveData();
+      loadBrandingFormValues();
+      showToast(window.appState.lang === 'ar' ? 'تمت استعادة البيانات والهوية الافتراضية بنجاح' : 'Default data & branding restored');
+    };
+
+    // ==================== 11. ANIMATIONS & TOASTS ====================
+    window.showToast = function(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto px-5 py-3.5 rounded-2xl bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-950 font-bold text-xs sm:text-sm shadow-2xl border border-gold-500/40 flex items-center gap-3 modal-enter';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-gold-400 dark:text-navy-950 text-base"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    };
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    function initCounters() {
+      document.querySelectorAll('.counter').forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const step = Math.ceil(target / 45);
+        let current = 0;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            counter.textContent = target;
+            clearInterval(timer);
+          } else {
+            counter.textContent = current;
+          }
+        }, 30);
+      });
+    }
+  </script>
+</body>
+</html>
