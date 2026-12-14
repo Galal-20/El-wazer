@@ -22,19 +22,19 @@
         extend: {
           colors: {
             navy: {
-              950: '#060A14',
-              900: '#0B1120',
-              800: '#111827',
-              700: '#1E293B',
+              950: 'rgb(var(--color-navy-950) / <alpha-value>)',
+              900: 'rgb(var(--color-navy-900) / <alpha-value>)',
+              800: 'rgb(var(--color-navy-800) / <alpha-value>)',
+              700: 'rgb(var(--color-navy-700) / <alpha-value>)',
             },
             gold: {
-              300: '#F3D98B',
-              400: '#E2C063',
-              500: '#D4AF37',
-              600: '#B48A1E',
-              700: '#8E6B13',
+              300: 'rgb(var(--color-gold-300) / <alpha-value>)',
+              400: 'rgb(var(--color-gold-400) / <alpha-value>)',
+              500: 'rgb(var(--color-gold-500) / <alpha-value>)',
+              600: 'rgb(var(--color-gold-600) / <alpha-value>)',
+              700: 'rgb(var(--color-gold-700) / <alpha-value>)',
             },
-            alabaster: '#F8FAFC'
+            alabaster: 'rgb(var(--color-alabaster) / <alpha-value>)'
           },
           fontFamily: {
             arabic: ['Cairo', 'sans-serif'],
@@ -53,8 +53,8 @@
               '50%': { transform: 'translateY(-14px)' },
             },
             pulseGold: {
-              '0%, 100%': { boxShadow: '0 0 0 0 rgba(212, 175, 55, 0.35)' },
-              '50%': { boxShadow: '0 0 0 14px rgba(212, 175, 55, 0)' },
+              '0%, 100%': { boxShadow: '0 0 0 0 rgb(var(--color-gold-500) / 0.35)' },
+              '50%': { boxShadow: '0 0 0 14px rgb(var(--color-gold-500) / 0)' },
             }
           }
         }
@@ -63,6 +63,20 @@
   </script>
 
   <style>
+    /* Exact Original Default Color Palette Variables (Untouched until customized by Admin) */
+    :root {
+      --color-navy-950: 6 10 20;      /* #060A14 */
+      --color-navy-900: 11 17 32;     /* #0B1120 */
+      --color-navy-800: 17 24 39;     /* #111827 */
+      --color-navy-700: 30 41 59;     /* #1E293B */
+      --color-gold-300: 243 217 139;  /* #F3D98B */
+      --color-gold-400: 226 192 99;   /* #E2C063 */
+      --color-gold-500: 212 175 55;   /* #D4AF37 */
+      --color-gold-600: 180 138 30;   /* #B48A1E */
+      --color-gold-700: 142 107 19;   /* #8E6B13 */
+      --color-alabaster: 248 250 252; /* #F8FAFC */
+    }
+
     /* Smooth Theme & Typography Transitions */
     * {
       transition: background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease;
@@ -84,19 +98,19 @@
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #0B1120;
+      background: rgb(var(--color-navy-900));
     }
     html:not(.dark) ::-webkit-scrollbar-track {
       background: #F1F5F9;
     }
     ::-webkit-scrollbar-thumb {
-      background: #D4AF37;
+      background: rgb(var(--color-gold-500));
       border-radius: 9999px;
     }
 
     /* Luxury Gold Gradient Text */
     .text-gold-gradient {
-      background: linear-gradient(135deg, #F3D98B 0%, #D4AF37 50%, #B48A1E 100%);
+      background: linear-gradient(135deg, rgb(var(--color-gold-300)) 0%, rgb(var(--color-gold-500)) 50%, rgb(var(--color-gold-600)) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -105,8 +119,8 @@
     .legal-grid-bg {
       background-size: 48px 48px;
       background-image: 
-        linear-gradient(to right, rgba(212, 175, 55, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+        linear-gradient(to right, rgb(var(--color-gold-500) / 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(var(--color-gold-500) / 0.06) 1px, transparent 1px);
     }
 
     /* Interactive Card Elevation & Glow */
@@ -115,8 +129,8 @@
     }
     .luxury-card:hover {
       transform: translateY(-8px);
-      border-color: rgba(212, 175, 55, 0.65);
-      box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.18);
+      border-color: rgb(var(--color-gold-500) / 0.65);
+      box-shadow: 0 20px 40px -15px rgb(var(--color-gold-500) / 0.18);
     }
 
     /* Scroll Reveal Animations */
@@ -155,7 +169,7 @@
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
   </style>
-  <!-- Dynamic User Customizations (Empty by default so 100% original colors & fonts remain untouched) -->
+  <!-- Dynamic Font Overrides -->
   <style id="custom-theme-overrides"></style>
 </head>
 <body class="bg-alabaster text-slate-900 dark:bg-navy-900 dark:text-slate-100 antialiased selection:bg-gold-500 selection:text-navy-950 overflow-x-hidden">
@@ -321,7 +335,7 @@
               </div>
 
               <!-- Floating Badge 1 -->
-              <div class="absolute -top-4 -start-4 sm:-start-6 bg-white dark:bg-navy-800 border border-slate-200 dark:border-gold-500/40 rounded-2xl p-3.5 shadow-xl flex items-center gap-3 animate-float-slow z-10">
+              <div class="absolute -top-4 -start-4 sm:-start-6 bg-white dark:bg-navy-800 border border-slate-200 dark:border-gold-500/40 rounded-2xl p-3.5 shadow-xl flex items-center gap-3 animate-float-slow">
                 <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
                   <i class="fa-solid fa-circle-check text-lg"></i>
                 </div>
@@ -332,12 +346,12 @@
               </div>
 
               <!-- Floating Badge 2 -->
-              <div class="absolute -bottom-4 -end-4 sm:-end-6 bg-white dark:bg-navy-800 border border-slate-200 dark:border-gold-500/40 rounded-2xl p-3.5 shadow-xl flex items-center gap-3 animate-float-delayed z-10">
+              <div class="absolute -bottom-4 -end-4 sm:-end-6 bg-white dark:bg-navy-800 border border-slate-200 dark:border-gold-500/40 rounded-2xl p-3.5 shadow-xl flex items-center gap-3 animate-float-delayed">
                 <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-500 flex items-center justify-center">
                   <i class="fa-solid fa-award text-lg"></i>
                 </div>
                 <div>
-                  <p id="float-badge-2-title" class="text-xs font-bold text-slate-900 dark:text-white" data-i18n="floatBadge2Title">أكاديمية ميزان</p>
+                  <p id="float-badge-2-title" class="text-xs font-bold text-slate-900 dark:text-white">أكاديمية ميزان</p>
                   <p class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="floatBadge2Sub">شهادات تدريبية معتمدة</p>
                 </div>
               </div>
@@ -713,24 +727,24 @@
                 </div>
                 <div class="flex items-center gap-3">
                   <img id="preview-logo-img" src="" alt="Logo Preview" class="w-12 h-12 rounded-xl object-cover border border-gold-500/40 hidden" />
-                  <input type="text" id="set-logo-url" oninput="updateBrandingPreviews()" placeholder="رابط صورة اللوجو أو ارفع ملف من جهازك..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs" />
-                  <label class="px-3 py-2 rounded-xl bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-bold cursor-pointer hover:bg-gold-500/25 shrink-0">
+                  <input type="text" id="set-logo-url" oninput="updateBrandingPreviews()" placeholder="رابط اللوجو أو ارفع صورة..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs" />
+                  <label class="px-3.5 py-2 rounded-xl bg-gold-500 text-navy-950 text-xs font-extrabold cursor-pointer shrink-0">
                     <i class="fa-solid fa-upload me-1"></i><span>رفع</span>
                     <input type="file" accept="image/*" onchange="handleImageUpload(event, 'set-logo-url')" class="hidden" />
                   </label>
                 </div>
               </div>
 
-              <!-- Hero Main Image Uploader / URL -->
+              <!-- Custom Hero Image Uploader / URL -->
               <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 space-y-3">
                 <div class="flex items-center justify-between">
                   <label class="text-xs font-bold" data-i18n="labelHeroImg">صورة الواجهة الرئيسية (Hero Section Image)</label>
                   <button type="button" onclick="clearCustomImage('set-hero-url')" class="text-[11px] text-red-500 hover:underline" data-i18n="btnUseDefaultScales">استخدام الميزان المتحرك</button>
                 </div>
                 <div class="flex items-center gap-3">
-                  <img id="preview-hero-img" src="" alt="Hero Preview" class="w-14 h-14 rounded-xl object-cover border border-gold-500/40 hidden" />
-                  <input type="text" id="set-hero-url" oninput="updateBrandingPreviews()" placeholder="رابط صورة الواجهة أو ارفع صورة من جهازك..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs" />
-                  <label class="px-3 py-2 rounded-xl bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-bold cursor-pointer hover:bg-gold-500/25 shrink-0">
+                  <img id="preview-hero-img" src="" alt="Hero Preview" class="w-12 h-12 rounded-xl object-cover border border-gold-500/40 hidden" />
+                  <input type="text" id="set-hero-url" oninput="updateBrandingPreviews()" placeholder="رابط صورة الواجهة أو ارفع صورة..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs" />
+                  <label class="px-3.5 py-2 rounded-xl bg-gold-500 text-navy-950 text-xs font-extrabold cursor-pointer shrink-0">
                     <i class="fa-solid fa-upload me-1"></i><span>رفع</span>
                     <input type="file" accept="image/*" onchange="handleImageUpload(event, 'set-hero-url')" class="hidden" />
                   </label>
@@ -773,18 +787,27 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-3 gap-4">
-                <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
-                  <label class="block text-[11px] font-bold mb-1.5" data-i18n="colorPrimaryLabel">اللون الأساسي (Accent)</label>
-                  <input type="color" id="set-color-primary" oninput="livePreviewThemeColors()" class="w-full h-10 rounded-lg cursor-pointer bg-transparent border-0" />
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 space-y-2">
+                  <label class="block text-[11px] font-bold" data-i18n="colorPrimaryLabel">اللون الأساسي (Accent)</label>
+                  <div class="flex items-center gap-2">
+                    <input type="color" id="set-color-primary" oninput="syncColorInputs('primary', this.value)" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0 shrink-0" />
+                    <input type="text" id="set-color-primary-hex" oninput="syncColorHex('primary', this.value)" maxlength="7" dir="ltr" class="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs font-mono uppercase" />
+                  </div>
                 </div>
-                <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
-                  <label class="block text-[11px] font-bold mb-1.5" data-i18n="colorDarkBgLabel">خلفية الوضع الليلي</label>
-                  <input type="color" id="set-color-dark" oninput="livePreviewThemeColors()" class="w-full h-10 rounded-lg cursor-pointer bg-transparent border-0" />
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 space-y-2">
+                  <label class="block text-[11px] font-bold" data-i18n="colorDarkBgLabel">خلفية الوضع الليلي</label>
+                  <div class="flex items-center gap-2">
+                    <input type="color" id="set-color-dark" oninput="syncColorInputs('dark', this.value)" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0 shrink-0" />
+                    <input type="text" id="set-color-dark-hex" oninput="syncColorHex('dark', this.value)" maxlength="7" dir="ltr" class="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs font-mono uppercase" />
+                  </div>
                 </div>
-                <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
-                  <label class="block text-[11px] font-bold mb-1.5" data-i18n="colorLightBgLabel">خلفية الوضع النهاري</label>
-                  <input type="color" id="set-color-light" oninput="livePreviewThemeColors()" class="w-full h-10 rounded-lg cursor-pointer bg-transparent border-0" />
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 space-y-2">
+                  <label class="block text-[11px] font-bold" data-i18n="colorLightBgLabel">خلفية الوضع النهاري</label>
+                  <div class="flex items-center gap-2">
+                    <input type="color" id="set-color-light" oninput="syncColorInputs('light', this.value)" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0 shrink-0" />
+                    <input type="text" id="set-color-light-hex" oninput="syncColorHex('light', this.value)" maxlength="7" dir="ltr" class="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-xs font-mono uppercase" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -1928,54 +1951,143 @@
     };
 
     // ==================== 5. APPLY BRANDING, COLORS, FONTS & IMAGES ====================
-    function adjustHexBrightness(hex, percent) {
-      hex = hex.replace(/^#/, '');
+    function hexToRgbObj(hex) {
+      hex = (hex || '').replace(/^#/, '').trim();
       if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
-      let num = parseInt(hex, 16);
-      let r = Math.min(255, Math.max(0, (num >> 16) + percent));
-      let g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + percent));
-      let b = Math.min(255, Math.max(0, (num & 0x0000FF) + percent));
-      return "#" + (0x1000000 + (r << 16) + (g << 8) + b).toString(16).slice(1);
+      if (!/^[0-9A-Fa-f]{6}$/.test(hex)) return null;
+      const num = parseInt(hex, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function mixRgb(rgb, targetRgb, weight) {
+      return {
+        r: Math.round(rgb.r * (1 - weight) + targetRgb.r * weight),
+        g: Math.round(rgb.g * (1 - weight) + targetRgb.g * weight),
+        b: Math.round(rgb.b * (1 - weight) + targetRgb.b * weight)
+      };
+    }
+
+    function rgbToCssTriplet(rgb) {
+      return `${rgb.r} ${rgb.g} ${rgb.b}`;
+    }
+
+    function rgbToHex(rgb) {
+      return "#" + [rgb.r, rgb.g, rgb.b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
     }
 
     window.applyBrandingAndTheme = function() {
       const s = window.appState.data.settings;
       const isAr = window.appState.lang === 'ar';
       const activeName = isAr ? s.siteNameAr : s.siteNameEn;
+      const rootStyle = document.documentElement.style;
 
       // Update Page Title & Header/Footer Brand Names
-      document.getElementById('page-title').textContent = `${s.siteSub} | ${activeName}`;
-      document.getElementById('header-brand-name').textContent = activeName;
-      document.getElementById('header-brand-sub').textContent = s.siteSub;
-      document.getElementById('footer-brand-name').textContent = activeName;
-      document.getElementById('float-badge-2-title').textContent = isAr ? `أكاديمية ${s.siteNameAr}` : `${s.siteNameEn} Academy`;
+      const pageTitleEl = document.getElementById('page-title');
+      const headerNameEl = document.getElementById('header-brand-name');
+      const headerSubEl = document.getElementById('header-brand-sub');
+      const footerNameEl = document.getElementById('footer-brand-name');
+      const badge2El = document.getElementById('float-badge-2-title');
+
+      if (pageTitleEl) pageTitleEl.textContent = `${s.siteSub} | ${activeName}`;
+      if (headerNameEl) headerNameEl.textContent = activeName;
+      if (headerSubEl) headerSubEl.textContent = s.siteSub;
+      if (footerNameEl) footerNameEl.textContent = activeName;
+      if (badge2El) badge2El.textContent = isAr ? `أكاديمية ${s.siteNameAr}` : `${s.siteNameEn} Academy`;
 
       // Update Dynamic Hero & Footer descriptions with site name
-      document.getElementById('hero-desc-text').textContent = isAr
-        ? `${s.siteNameAr} تجمع بين الخبرة القضائية العريقة والتقنيات الحديثة لتقديم الاستشارات القانونية الفورية، الترافع في القضايا الكبرى، ونشر المعرفة القانونية عبر مقالات وكورسات احترافية معتمدة.`
-        : `${s.siteNameEn} combines decades of courtroom mastery with modern technology to deliver instant legal consultations, high-stakes representation, insightful articles, and certified full legal courses.`;
+      const heroDescEl = document.getElementById('hero-desc-text');
+      if (heroDescEl) {
+        heroDescEl.textContent = isAr
+          ? `${s.siteNameAr} تجمع بين الخبرة القضائية العريقة والتقنيات الحديثة لتقديم الاستشارات القانونية الفورية، الترافع في القضايا الكبرى، ونشر المعرفة القانونية عبر مقالات وكورسات احترافية معتمدة.`
+          : `${s.siteNameEn} combines decades of courtroom mastery with modern technology to deliver instant legal consultations, high-stakes representation, insightful articles, and certified full legal courses.`;
+      }
 
-      document.getElementById('footer-copy-text').textContent = isAr
-        ? `© 2026 ${s.siteNameAr} للاستشارات القانونية والأكاديمية. جميع الحقوق محفوظة.`
-        : `© 2026 ${s.siteNameEn} & Training Academy. All rights reserved.`;
+      const footerCopyEl = document.getElementById('footer-copy-text');
+      if (footerCopyEl) {
+        footerCopyEl.textContent = isAr
+          ? `© 2026 ${s.siteNameAr} للاستشارات القانونية والأكاديمية. جميع الحقوق محفوظة.`
+          : `© 2026 ${s.siteNameEn} & Training Academy. All rights reserved.`;
+      }
 
-      // Update Custom Logo or Default Icon
+      // Update Header & Footer Logo (Custom Image or Default Scales Icon)
       const headerLogoBox = document.getElementById('header-logo-box');
       const footerLogoBox = document.getElementById('footer-logo-box');
       if (s.logoUrl && s.logoUrl.trim() !== '') {
-        headerLogoBox.innerHTML = `<img src="${s.logoUrl}" alt="Logo" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-scale-balanced text-xl\\'></i>'" />`;
-        footerLogoBox.innerHTML = `<img src="${s.logoUrl}" alt="Logo" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-scale-balanced\\'></i>'" />`;
+        if (headerLogoBox) headerLogoBox.innerHTML = `<img src="${s.logoUrl}" alt="Logo" class="w-full h-full object-cover" />`;
+        if (footerLogoBox) footerLogoBox.innerHTML = `<img src="${s.logoUrl}" alt="Logo" class="w-full h-full object-cover" />`;
       } else {
-        headerLogoBox.innerHTML = `<i class="fa-solid fa-scale-balanced text-xl"></i>`;
-        footerLogoBox.innerHTML = `<i class="fa-solid fa-scale-balanced"></i>`;
+        if (headerLogoBox) headerLogoBox.innerHTML = `<i class="fa-solid fa-scale-balanced text-xl"></i>`;
+        if (footerLogoBox) footerLogoBox.innerHTML = `<i class="fa-solid fa-scale-balanced"></i>`;
       }
 
-      // Update Custom Hero Image or Default Animated Scales
-      const heroContainer = document.getElementById('hero-visual-container');
-      const activePrimary = s.customColorsEnabled ? (s.primaryColor || '#D4AF37') : '#D4AF37';
-      const activeLight = s.customColorsEnabled ? adjustHexBrightness(activePrimary, 45) : '#F3D98B';
-      const activeDark = s.customColorsEnabled ? adjustHexBrightness(activePrimary, -30) : '#9A7214';
+      // Compute & Set CSS Variables for Primary, Dark, and Light Colors
+      const primaryHex = (s.primaryColor || '#D4AF37').toUpperCase();
+      const darkHex = (s.darkBgColor || '#0B1120').toUpperCase();
+      const lightHex = (s.lightBgColor || '#F8FAFC').toUpperCase();
 
+      let svgLight = '#F3D98B';
+      let svgMain = '#D4AF37';
+      let svgDark = '#9A7214';
+
+      if (primaryHex === '#D4AF37') {
+        // Exact original gold palette
+        rootStyle.setProperty('--color-gold-300', '243 217 139');
+        rootStyle.setProperty('--color-gold-400', '226 192 99');
+        rootStyle.setProperty('--color-gold-500', '212 175 55');
+        rootStyle.setProperty('--color-gold-600', '180 138 30');
+        rootStyle.setProperty('--color-gold-700', '142 107 19');
+      } else {
+        const pRgb = hexToRgbObj(primaryHex);
+        if (pRgb) {
+          const c300 = mixRgb(pRgb, { r: 255, g: 255, b: 255 }, 0.42);
+          const c400 = mixRgb(pRgb, { r: 255, g: 255, b: 255 }, 0.22);
+          const c600 = mixRgb(pRgb, { r: 0, g: 0, b: 0 }, 0.18);
+          const c700 = mixRgb(pRgb, { r: 0, g: 0, b: 0 }, 0.35);
+          rootStyle.setProperty('--color-gold-300', rgbToCssTriplet(c300));
+          rootStyle.setProperty('--color-gold-400', rgbToCssTriplet(c400));
+          rootStyle.setProperty('--color-gold-500', rgbToCssTriplet(pRgb));
+          rootStyle.setProperty('--color-gold-600', rgbToCssTriplet(c600));
+          rootStyle.setProperty('--color-gold-700', rgbToCssTriplet(c700));
+          svgLight = rgbToHex(c300);
+          svgMain = primaryHex;
+          svgDark = rgbToHex(c600);
+        }
+      }
+
+      if (darkHex === '#0B1120') {
+        // Exact original navy palette
+        rootStyle.setProperty('--color-navy-950', '6 10 20');
+        rootStyle.setProperty('--color-navy-900', '11 17 32');
+        rootStyle.setProperty('--color-navy-800', '17 24 39');
+        rootStyle.setProperty('--color-navy-700', '30 41 59');
+      } else {
+        const dRgb = hexToRgbObj(darkHex);
+        if (dRgb) {
+          const n950 = mixRgb(dRgb, { r: 0, g: 0, b: 0 }, 0.38);
+          const n800 = mixRgb(dRgb, { r: 255, g: 255, b: 255 }, 0.05);
+          const n700 = mixRgb(dRgb, { r: 255, g: 255, b: 255 }, 0.12);
+          rootStyle.setProperty('--color-navy-950', rgbToCssTriplet(n950));
+          rootStyle.setProperty('--color-navy-900', rgbToCssTriplet(dRgb));
+          rootStyle.setProperty('--color-navy-800', rgbToCssTriplet(n800));
+          rootStyle.setProperty('--color-navy-700', rgbToCssTriplet(n700));
+        }
+      }
+
+      if (lightHex === '#F8FAFC') {
+        rootStyle.setProperty('--color-alabaster', '248 250 252');
+      } else {
+        const lRgb = hexToRgbObj(lightHex);
+        if (lRgb) {
+          rootStyle.setProperty('--color-alabaster', rgbToCssTriplet(lRgb));
+        }
+      }
+
+      // Update Custom Hero Image or Default Animated Scales SVG
+      const heroContainer = document.getElementById('hero-visual-container');
       if (s.heroImageUrl && s.heroImageUrl.trim() !== '') {
         heroContainer.innerHTML = `<img src="${s.heroImageUrl}" alt="Hero Visual" class="w-full h-full object-cover rounded-2xl shadow-xl" />`;
       } else {
@@ -1983,9 +2095,9 @@
           <svg viewBox="0 0 400 360" class="w-full h-full drop-shadow-2xl">
             <defs>
               <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="${activeLight}" />
-                <stop offset="50%" stop-color="${activePrimary}" />
-                <stop offset="100%" stop-color="${activeDark}" />
+                <stop offset="0%" stop-color="${svgLight}" />
+                <stop offset="50%" stop-color="${svgMain}" />
+                <stop offset="100%" stop-color="${svgDark}" />
               </linearGradient>
             </defs>
             <rect x="130" y="310" width="140" height="16" rx="8" fill="url(#goldGrad)" />
@@ -1994,55 +2106,21 @@
             <circle cx="200" cy="65" r="14" fill="url(#goldGrad)" />
             <g class="scales-beam">
               <rect x="75" y="100" width="250" height="10" rx="5" fill="url(#goldGrad)" />
-              <circle cx="200" cy="105" r="11" fill="#0B1120" stroke="${activePrimary}" stroke-width="4" />
-              <line x1="90" y1="108" x2="65" y2="195" stroke="${activePrimary}" stroke-width="2.5" />
-              <line x1="90" y1="108" x2="115" y2="195" stroke="${activePrimary}" stroke-width="2.5" />
+              <circle cx="200" cy="105" r="11" fill="${darkHex}" stroke="${svgMain}" stroke-width="4" />
+              <line x1="90" y1="108" x2="65" y2="195" stroke="${svgMain}" stroke-width="2.5" />
+              <line x1="90" y1="108" x2="115" y2="195" stroke="${svgMain}" stroke-width="2.5" />
               <path d="M50 195 Q90 225 130 195 Z" fill="url(#goldGrad)" />
-              <line x1="310" y1="108" x2="285" y2="195" stroke="${activePrimary}" stroke-width="2.5" />
-              <line x1="310" y1="108" x2="335" y2="195" stroke="${activePrimary}" stroke-width="2.5" />
+              <line x1="310" y1="108" x2="285" y2="195" stroke="${svgMain}" stroke-width="2.5" />
+              <line x1="310" y1="108" x2="335" y2="195" stroke="${svgMain}" stroke-width="2.5" />
               <path d="M270 195 Q310 225 350 195 Z" fill="url(#goldGrad)" />
             </g>
           </svg>
         `;
       }
 
-      // Only inject custom color/font CSS if the user explicitly customized them
+      // Apply Font Overrides Only When Changed From Default
       const overrideStyleEl = document.getElementById('custom-theme-overrides');
       let cssRules = '';
-
-      if (s.customColorsEnabled) {
-        const p = s.primaryColor || '#D4AF37';
-        const pSoft = adjustHexBrightness(p, 22);
-        const pLight = adjustHexBrightness(p, 45);
-        const pDark = adjustHexBrightness(p, -25);
-        const dBg = s.darkBgColor || '#0B1120';
-        const dDeep = adjustHexBrightness(dBg, -10);
-        const dCard = adjustHexBrightness(dBg, 10);
-        const lBg = s.lightBgColor || '#F8FAFC';
-
-        cssRules += `
-          .bg-gold-500 { background-color: ${p} !important; }
-          .bg-gold-400 { background-color: ${pSoft} !important; }
-          .bg-gold-600 { background-color: ${pDark} !important; }
-          .from-gold-500 { --tw-gradient-from: ${p} !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
-          .to-gold-600 { --tw-gradient-to: ${pDark} !important; }
-          .text-gold-500, .dark .dark\\:text-gold-400, .text-gold-600, .text-gold-400, .text-gold-300 { color: ${p} !important; }
-          .border-gold-500, .hover\\:border-gold-500:hover, .dark .dark\\:hover\\:border-gold-500:hover { border-color: ${p} !important; }
-          .border-gold-500\\/20, .border-gold-500\\/25, .border-gold-500\\/30, .border-gold-500\\/40 { border-color: ${p}4D !important; }
-          .bg-gold-500\\/10, .bg-gold-500\\/15, .bg-gold-500\\/20 { background-color: ${p}22 !important; }
-          .text-gold-gradient {
-            background: linear-gradient(135deg, ${pLight} 0%, ${p} 50%, ${pDark} 100%) !important;
-            -webkit-background-clip: text !important;
-            -webkit-text-fill-color: transparent !important;
-          }
-          .dark body, .dark .dark\\:bg-navy-900 { background-color: ${dBg} !important; }
-          .dark .dark\\:bg-navy-950, .dark .dark\\:bg-navy-950\\/60, .bg-navy-950, .bg-navy-950\\/90 { background-color: ${dDeep} !important; }
-          .dark .dark\\:bg-navy-800, .dark .dark\\:bg-navy-800\\/80, .dark .dark\\:bg-navy-800\\/90, .bg-navy-800 { background-color: ${dCard} !important; }
-          body.bg-alabaster { background-color: ${lBg} !important; }
-          ::-webkit-scrollbar-thumb { background: ${p} !important; }
-        `;
-      }
-
       if (s.fontAr && s.fontAr !== 'Cairo') {
         cssRules += `html[dir="rtl"] body { font-family: '${s.fontAr}', sans-serif !important; }`;
       }
@@ -2052,7 +2130,6 @@
           html[dir="ltr"] .font-heading { font-family: '${s.fontEn}', serif !important; }
         `;
       }
-
       overrideStyleEl.textContent = cssRules;
     };
 
@@ -2064,13 +2141,37 @@
       document.getElementById('set-sub').value = s.siteSub || '';
       document.getElementById('set-logo-url').value = s.logoUrl || '';
       document.getElementById('set-hero-url').value = s.heroImageUrl || '';
-      document.getElementById('set-color-primary').value = s.primaryColor || '#D4AF37';
-      document.getElementById('set-color-dark').value = s.darkBgColor || '#0B1120';
-      document.getElementById('set-color-light').value = s.lightBgColor || '#F8FAFC';
+      
+      const pHex = (s.primaryColor || '#D4AF37').toUpperCase();
+      const dHex = (s.darkBgColor || '#0B1120').toUpperCase();
+      const lHex = (s.lightBgColor || '#F8FAFC').toUpperCase();
+
+      document.getElementById('set-color-primary').value = pHex;
+      document.getElementById('set-color-primary-hex').value = pHex;
+      document.getElementById('set-color-dark').value = dHex;
+      document.getElementById('set-color-dark-hex').value = dHex;
+      document.getElementById('set-color-light').value = lHex;
+      document.getElementById('set-color-light-hex').value = lHex;
+
       document.getElementById('set-font-ar').value = s.fontAr || 'Cairo';
       document.getElementById('set-font-en').value = s.fontEn || 'Plus Jakarta Sans';
       updateBrandingPreviews();
     }
+
+    window.syncColorInputs = function(type, val) {
+      const upper = val.toUpperCase();
+      document.getElementById(`set-color-${type}-hex`).value = upper;
+      livePreviewThemeColors();
+    };
+
+    window.syncColorHex = function(type, val) {
+      let clean = val.trim();
+      if (!clean.startsWith('#')) clean = '#' + clean;
+      if (/^#[0-9A-Fa-f]{6}$/.test(clean)) {
+        document.getElementById(`set-color-${type}`).value = clean.toUpperCase();
+        livePreviewThemeColors();
+      }
+    };
 
     window.updateBrandingPreviews = function() {
       const logoVal = document.getElementById('set-logo-url').value.trim();
@@ -2102,7 +2203,6 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(evt) {
-        // Compress image slightly via canvas so localStorage & Firestore stay fast
         const img = new Image();
         img.onload = function() {
           const canvas = document.createElement('canvas');
@@ -2128,28 +2228,26 @@
 
     window.applyColorPreset = function(primary, darkBg, lightBg) {
       document.getElementById('set-color-primary').value = primary;
+      document.getElementById('set-color-primary-hex').value = primary;
       document.getElementById('set-color-dark').value = darkBg;
+      document.getElementById('set-color-dark-hex').value = darkBg;
       document.getElementById('set-color-light').value = lightBg;
+      document.getElementById('set-color-light-hex').value = lightBg;
       livePreviewThemeColors();
     };
 
     window.resetOriginalColors = function() {
-      document.getElementById('set-color-primary').value = '#D4AF37';
-      document.getElementById('set-color-dark').value = '#0B1120';
-      document.getElementById('set-color-light').value = '#F8FAFC';
+      applyColorPreset('#D4AF37', '#0B1120', '#F8FAFC');
       window.appState.data.settings.customColorsEnabled = false;
-      window.appState.data.settings.primaryColor = '#D4AF37';
-      window.appState.data.settings.darkBgColor = '#0B1120';
-      window.appState.data.settings.lightBgColor = '#F8FAFC';
-      window.applyBrandingAndTheme();
+      saveData();
       showToast(window.appState.lang === 'ar' ? 'تمت استعادة الألوان الافتراضية الأصلية' : 'Original default colors restored');
     };
 
     window.livePreviewThemeColors = function() {
       window.appState.data.settings.customColorsEnabled = true;
-      window.appState.data.settings.primaryColor = document.getElementById('set-color-primary').value;
-      window.appState.data.settings.darkBgColor = document.getElementById('set-color-dark').value;
-      window.appState.data.settings.lightBgColor = document.getElementById('set-color-light').value;
+      window.appState.data.settings.primaryColor = document.getElementById('set-color-primary').value.toUpperCase();
+      window.appState.data.settings.darkBgColor = document.getElementById('set-color-dark').value.toUpperCase();
+      window.appState.data.settings.lightBgColor = document.getElementById('set-color-light').value.toUpperCase();
       window.applyBrandingAndTheme();
     };
 
@@ -2161,15 +2259,9 @@
 
     window.handleSaveBranding = function(e) {
       e.preventDefault();
-      const prevSettings = window.appState.data.settings;
-      const newPrimary = document.getElementById('set-color-primary').value;
-      const newDark = document.getElementById('set-color-dark').value;
-      const newLight = document.getElementById('set-color-light').value;
-
-      const isCustomColor = prevSettings.customColorsEnabled ||
-        newPrimary.toUpperCase() !== '#D4AF37' ||
-        newDark.toUpperCase() !== '#0B1120' ||
-        newLight.toUpperCase() !== '#F8FAFC';
+      const newPrimary = document.getElementById('set-color-primary').value.toUpperCase();
+      const newDark = document.getElementById('set-color-dark').value.toUpperCase();
+      const newLight = document.getElementById('set-color-light').value.toUpperCase();
 
       window.appState.data.settings = {
         siteNameAr: document.getElementById('set-name-ar').value.trim(),
@@ -2177,34 +2269,10 @@
         siteSub: document.getElementById('set-sub').value.trim(),
         logoUrl: document.getElementById('set-logo-url').value.trim(),
         heroImageUrl: document.getElementById('set-hero-url').value.trim(),
-        customColorsEnabled: isCustomColor,
+        customColorsEnabled: (newPrimary !== '#D4AF37' || newDark !== '#0B1120' || newLight !== '#F8FAFC'),
         primaryColor: newPrimary,
         darkBgColor: newDark,
         lightBgColor: newLight,
-        fontAr: document.getElementById('set-font-ar').value,
-        fontEn: document.getElementById('set-font-en').value
-      };
-      saveData();
-      showToast(window.appState.lang === 'ar' ? 'تم حفظ وتطبيق الإعدادات بنجاح!' : 'Settings saved and applied!');
-    };
-
-    window.livePreviewFonts = function() {
-      window.appState.data.settings.fontAr = document.getElementById('set-font-ar').value;
-      window.appState.data.settings.fontEn = document.getElementById('set-font-en').value;
-      window.applyBrandingAndTheme();
-    };
-
-    window.handleSaveBranding = function(e) {
-      e.preventDefault();
-      window.appState.data.settings = {
-        siteNameAr: document.getElementById('set-name-ar').value.trim(),
-        siteNameEn: document.getElementById('set-name-en').value.trim(),
-        siteSub: document.getElementById('set-sub').value.trim(),
-        logoUrl: document.getElementById('set-logo-url').value.trim(),
-        heroImageUrl: document.getElementById('set-hero-url').value.trim(),
-        primaryColor: document.getElementById('set-color-primary').value,
-        darkBgColor: document.getElementById('set-color-dark').value,
-        lightBgColor: document.getElementById('set-color-light').value,
         fontAr: document.getElementById('set-font-ar').value,
         fontEn: document.getElementById('set-font-en').value
       };
