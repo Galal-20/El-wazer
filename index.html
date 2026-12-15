@@ -920,7 +920,7 @@
 
             <div class="flex flex-wrap gap-3 pt-2">
               <button type="submit" class="flex-1 py-3 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-sm hover:opacity-95 transition-all">
-                <i class="fa-solid fa-cloud-arrow-up me-1.5"></i><span data-i18n="fbSaveBtn">حفظ إعدادات Firebase ومزامنة البيانات</span>
+                <i class="fa-solid fa-cloud-arrow-up me-1.5"></i><span data-i18n="fbSaveBtn">حفظ وتثبيت إعدادات Firebase ومزامنة البيانات</span>
               </button>
               <button type="button" onclick="syncToFirebaseNow(true)" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-gold-500 text-xs font-bold">
                 <i class="fa-solid fa-rotate me-1"></i><span data-i18n="fbTestBtn">اختبار الاتصال الآن</span>
@@ -928,23 +928,23 @@
             </div>
           </form>
 
-          <!-- Cross-Browser Permanent Setup Section -->
-          <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-3">
+          <!-- Auto-Persistence & Multi-Browser Sync Status Box -->
+          <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-3">
             <div class="flex items-start gap-2.5">
-              <i class="fa-solid fa-circle-info text-amber-500 mt-0.5"></i>
+              <i class="fa-solid fa-shield-check text-emerald-500 mt-0.5 text-base"></i>
               <div class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                <strong class="block text-slate-900 dark:text-white mb-0.5" data-i18n="fbCrossBrowserTitle">لماذا لا تظهر الإعدادات في متصفح آخر؟</strong>
-                <span data-i18n="fbCrossBrowserDesc">أي متصفح جديد يفتح الملف لأول مرة لا يعرف مفاتيح مشروعك على Firebase إلا إذا تم دمجها داخل كود الموقع أو فتح الرابط المهيأ. استخدم أحد الخيارين بالأسفل لتثبيتها نهائياً لكل الزوار:</span>
+                <strong class="block text-slate-900 dark:text-white mb-0.5">التثبيت التلقائي والمزامنة السحابية الفورية</strong>
+                <span>بمجرد حفظ مفاتيح Firebase يتم تثبيتها تلقائياً في الرابط والذاكرة السحابية، وأي تعديل تقوم به في الهوية أو الألوان أو المحتوى يتزامن فوراً على جميع المتصفحات والأجهزة. (إذا كنت تفتح الملف محلياً من جهازك وتريد نقله كملف مستقل لجهاز آخر، استخدم زر تحميل النسخة المدمجة بالأسفل).</span>
               </div>
             </div>
             <div class="flex flex-wrap gap-2 pt-1">
               <button type="button" onclick="downloadConfiguredHtmlFile()" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 dark:bg-gold-500 text-white dark:text-navy-950 font-extrabold text-xs hover:opacity-95 flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-file-export"></i>
-                <span data-i18n="fbExportHtmlBtn">تحميل نسخة HTML مدمجة بالإعدادات (للنشر)</span>
+                <span>تحميل نسخة HTML مدمجة بالإعدادات (للنشر)</span>
               </button>
               <button type="button" onclick="copyShareableSetupLink()" class="py-2.5 px-3.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 hover:border-gold-500 text-xs font-bold flex items-center gap-1.5">
                 <i class="fa-solid fa-link text-gold-500"></i>
-                <span data-i18n="fbCopyLinkBtn">نسخ رابط التهيئة</span>
+                <span>نسخ رابط الموقع المربوط</span>
               </button>
             </div>
           </div>
@@ -1873,31 +1873,49 @@
       if (embeddedEl && embeddedEl.textContent.trim()) {
         const parsed = JSON.parse(embeddedEl.textContent.trim());
         if (parsed && parsed.firebaseConfig && parsed.firebaseConfig.apiKey) {
-          embeddedConfig = parsed.firebaseConfig;
+          embeddedConfig = { ...parsed.firebaseConfig, enabled: true };
         }
       }
     } catch (e) {}
 
-    // Support URL hash/param setup link (?fb=BASE64) for instant cross-browser sync
+    // Auto-restore from URL parameter (?fb=...) or Hash (#fb=...) across any browser
     try {
       const urlParams = new URLSearchParams(window.location.search);
-      const fbParam = urlParams.get('fb');
+      let fbParam = urlParams.get('fb');
+      if (!fbParam && window.location.hash.includes('fb=')) {
+        const hashMatch = window.location.hash.match(/fb=([^&]+)/);
+        if (hashMatch) fbParam = decodeURIComponent(hashMatch[1]);
+      }
       if (fbParam) {
         const decoded = JSON.parse(decodeURIComponent(escape(atob(fbParam))));
         if (decoded && decoded.apiKey) {
-          embeddedConfig = decoded;
-          localStorage.setItem('mizan_firebase_config', JSON.stringify(decoded));
-          urlParams.delete('fb');
-          const cleanSearch = urlParams.toString();
-          history.replaceState(null, '', window.location.pathname + (cleanSearch ? '?' + cleanSearch : '') + window.location.hash);
+          embeddedConfig = { ...decoded, enabled: true };
+          localStorage.setItem('mizan_firebase_config', JSON.stringify(embeddedConfig));
         }
       }
     } catch (e) {}
 
     let storedData = JSON.parse(localStorage.getItem('mizan_platform_data')) || {};
     const savedFbConfig = JSON.parse(localStorage.getItem('mizan_firebase_config')) || embeddedConfig || null;
-    if (savedFbConfig && !localStorage.getItem('mizan_firebase_config')) {
+    if (savedFbConfig && savedFbConfig.apiKey) {
+      savedFbConfig.enabled = true;
       localStorage.setItem('mizan_firebase_config', JSON.stringify(savedFbConfig));
+      syncConfigIntoUrlAndDom(savedFbConfig);
+    }
+
+    function syncConfigIntoUrlAndDom(cfg) {
+      if (!cfg || !cfg.apiKey || !cfg.projectId) return;
+      const cleanCfg = { ...cfg, enabled: true };
+      const embeddedScript = document.getElementById('embedded-platform-config');
+      if (embeddedScript) {
+        embeddedScript.textContent = JSON.stringify({ firebaseConfig: cleanCfg });
+      }
+      try {
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(cleanCfg))));
+        const url = new URL(window.location.href);
+        url.searchParams.set('fb', encoded);
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+      } catch (e) {}
     }
 
     window.appState = {
@@ -2390,21 +2408,28 @@
 
     window.handleSaveFirebase = async function(e) {
       e.preventDefault();
+      const apiKey = document.getElementById('fb-apiKey').value.trim();
+      const projectId = document.getElementById('fb-projectId').value.trim();
       const cfg = {
-        enabled: document.getElementById('fb-enabled').checked,
-        apiKey: document.getElementById('fb-apiKey').value.trim(),
+        enabled: !!(apiKey && projectId),
+        apiKey: apiKey,
         authDomain: document.getElementById('fb-authDomain').value.trim(),
-        projectId: document.getElementById('fb-projectId').value.trim(),
+        projectId: projectId,
         storageBucket: document.getElementById('fb-storageBucket').value.trim(),
         messagingSenderId: document.getElementById('fb-messagingSenderId').value.trim(),
         appId: document.getElementById('fb-appId').value.trim(),
         databaseURL: document.getElementById('fb-databaseURL').value.trim()
       };
+      document.getElementById('fb-enabled').checked = cfg.enabled;
       window.appState.firebaseConfig = cfg;
       localStorage.setItem('mizan_firebase_config', JSON.stringify(cfg));
+      syncConfigIntoUrlAndDom(cfg);
 
       if (cfg.enabled && window.initFirebaseCloudSync) {
         await window.initFirebaseCloudSync(cfg, true);
+        if (window.pushDataToFirebase) {
+          await window.pushDataToFirebase();
+        }
       } else {
         showToast(window.appState.lang === 'ar' ? 'تم حفظ إعدادات Firebase محلياً' : 'Firebase settings saved locally');
       }
