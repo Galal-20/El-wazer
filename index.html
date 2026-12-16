@@ -1896,27 +1896,22 @@
     } catch (e) {}
 
     let storedData = JSON.parse(localStorage.getItem('mizan_platform_data')) || {};
-    const savedFbConfig = JSON.parse(localStorage.getItem('mizan_firebase_config')) || embeddedConfig || null;
+    const HARDCODED_FIREBASE_CONFIG = {
+      apiKey: "IzaSyBh-7z5z3GOZQtC8su58ruAe-VtARXz5RA",
+      authDomain: "elwazer-87148.firebaseapp.com",
+      projectId: "elwazer-87148",
+      storageBucket: "elwazer-87148.firebasestorage.com",
+      messagingSenderId: "335635410094",
+      appId: "335635410094:bdc1c7fac2eb5dc728d13f:1:"
+  };
+const savedFbConfig = { ...HARDCODED_FIREBASE_CONFIG, enabled: true };
     if (savedFbConfig && savedFbConfig.apiKey) {
       savedFbConfig.enabled = true;
       localStorage.setItem('mizan_firebase_config', JSON.stringify(savedFbConfig));
       syncConfigIntoUrlAndDom(savedFbConfig);
     }
 
-    function syncConfigIntoUrlAndDom(cfg) {
-      if (!cfg || !cfg.apiKey || !cfg.projectId) return;
-      const cleanCfg = { ...cfg, enabled: true };
-      const embeddedScript = document.getElementById('embedded-platform-config');
-      if (embeddedScript) {
-        embeddedScript.textContent = JSON.stringify({ firebaseConfig: cleanCfg });
-      }
-      try {
-        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(cleanCfg))));
-        const url = new URL(window.location.href);
-        url.searchParams.set('fb', encoded);
-        history.replaceState(null, '', url.pathname + url.search + url.hash);
-      } catch (e) {}
-    }
+    function syncConfigIntoUrlAndDom(cfg) {}
 
     window.appState = {
       lang: localStorage.getItem('mizan_lang') || 'ar',
